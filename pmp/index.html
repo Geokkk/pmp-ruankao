@@ -911,7 +911,8 @@ const state = {
     drawerIndex: null,
     lastFocused: null,
     searchTimer: null,
-    scrollFrame: null
+    scrollFrame: null,
+    programmaticGroupUntil: 0
 };
 
 const els = {};
@@ -1275,6 +1276,7 @@ function scrollWrapperToElement(element, extraOffset = 8) {
 
 function scrollToGroup(groupId) {
     const header = document.querySelector(`.header-cell[data-group="${groupId}"]`);
+    state.programmaticGroupUntil = Date.now() + 800;
     scrollWrapperToElement(header, 8);
     setCurrentGroup(groupId);
 }
@@ -1289,6 +1291,7 @@ function setCurrentGroup(groupId) {
 }
 
 function updateCurrentGroupFromScroll() {
+    if (Date.now() < state.programmaticGroupUntil) return;
     const wrapperRect = els.gridWrapper.getBoundingClientRect();
     const anchor = wrapperRect.left + stickyColumnWidth() + 18;
     let bestGroup = state.currentGroup;
@@ -1305,6 +1308,8 @@ function updateCurrentGroupFromScroll() {
 
 function scrollToCard(card) {
     if (!card) return;
+    state.programmaticGroupUntil = Date.now() + 800;
+    setCurrentGroup(Number(card.dataset.group));
     scrollWrapperToElement(card, 10);
     const toolbarHeight = els.toolbar.offsetHeight || 0;
     const targetTop = card.getBoundingClientRect().top + window.scrollY - toolbarHeight - 14;
