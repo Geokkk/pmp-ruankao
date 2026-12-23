@@ -99,7 +99,7 @@
             grid-template-areas:
                 "search actions"
                 "groups stats"
-                "learning learning";
+                "utility utility";
             gap: 8px 12px;
             align-items: center;
         }
@@ -732,7 +732,7 @@
                     "search search"
                     "actions stats"
                     "groups groups"
-                    "learning learning";
+                    "utility utility";
                 gap: 7px 8px;
             }
             .toolbar-actions button {
@@ -774,48 +774,16 @@
         }
 
 
-        /* 学习进度、筛选与状态 */
-        .learning-bar {
-            grid-area: learning;
+        /* 阅读工具 */
+        .utility-bar {
+            grid-area: utility;
             display: flex;
             align-items: center;
             gap: 10px;
             min-width: 0;
             padding-top: 2px;
         }
-        .progress-wrap { flex: 0 1 210px; min-width: 118px; }
-        .progress-label {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 4px;
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-        .progress-track {
-            height: 7px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: #e2e8f0;
-        }
-        .progress-fill {
-            width: 0;
-            height: 100%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, #22c55e, #16a34a);
-            transition: width 0.25s ease;
-        }
-        .filter-group {
-            display: flex;
-            gap: 5px;
-            min-width: 0;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .filter-group::-webkit-scrollbar { display: none; }
-        .filter-chip, .continue-btn, .font-controls button {
+        .continue-btn, .font-controls button {
             min-height: 34px;
             padding: 0 12px;
             border: 1px solid #cbd5e1;
@@ -826,11 +794,6 @@
             font-size: 12.5px;
             font-weight: 800;
             white-space: nowrap;
-        }
-        .filter-chip.active {
-            background: #ecfdf5;
-            border-color: #22c55e;
-            color: #166534;
         }
         .continue-btn {
             max-width: 210px;
@@ -843,35 +806,12 @@
         .continue-btn[hidden] { display: none; }
         .font-controls { display: flex; gap: 5px; margin-left: auto; }
         .font-controls button { padding: 0 10px; }
-        .process-card.filtered-out { display: none; }
-        .grid-cell.filtered-empty {
-            min-height: 0;
-            background: transparent;
-            border-color: #e2e8f0;
-        }
-        .process-card.learned { background: #f0fdf4; }
-        .process-card.favorite { box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22); }
         .card-head {
             display: flex;
             align-items: stretch;
             gap: 2px;
         }
         .card-head .process-header { flex: 1; min-width: 0; }
-        .status-btn {
-            flex: 0 0 34px;
-            width: 34px;
-            margin: 7px 0;
-            border: 0;
-            border-radius: 9px;
-            background: transparent;
-            color: #94a3b8;
-            cursor: pointer;
-            font-size: 17px;
-            line-height: 1;
-        }
-        .status-btn:hover { background: #f1f5f9; }
-        .status-btn.favorite-btn[aria-pressed="true"] { color: #d97706; background: #fffbeb; }
-        .status-btn.learned-btn[aria-pressed="true"] { color: #15803d; background: #dcfce7; }
         .process-counts {
             display: block;
             white-space: nowrap;
@@ -908,7 +848,7 @@
         }
         .detail-actions {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 6px;
             margin: 12px 0 8px;
         }
@@ -927,11 +867,6 @@
             background: #ecfdf5;
             border-color: #22c55e;
             color: #166534;
-        }
-        .detail-action-btn.favorite-action[aria-pressed="true"] {
-            background: #fffbeb;
-            border-color: #f59e0b;
-            color: #92400e;
         }
         .detail-action-btn:disabled { opacity: 0.38; cursor: not-allowed; }
         .related-row {
@@ -968,17 +903,11 @@
         .drawer-content .item-detail { font-size: calc(13.5px * var(--detail-scale)); }
 
         @media (max-width: 767px) {
-            .learning-bar { gap: 7px; }
-            .progress-wrap { flex-basis: 104px; min-width: 92px; }
-            .progress-label { font-size: 11px; }
-            .filter-chip { padding: 0 9px; }
-            .learning-bar { flex-wrap: wrap; row-gap: 6px; }
-            .progress-wrap { flex: 1 1 118px; }
-            .filter-group { flex: 0 0 auto; }
-            .continue-btn { flex: 1 1 auto; max-width: none; }
+            .utility-bar { gap: 7px; }
+                    .utility-bar { flex-wrap: wrap; row-gap: 6px; }
+                    .continue-btn { flex: 1 1 auto; max-width: none; }
             .font-controls { flex: 0 0 auto; }
-            .status-btn { flex-basis: 31px; width: 31px; }
-            .detail-actions { grid-template-columns: repeat(2, 1fr); }
+                .detail-actions { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -1017,17 +946,7 @@
 
         <div id="statsCounter" class="stats-counter" aria-live="polite"></div>
 
-        <div class="learning-bar" aria-label="学习进度与筛选">
-            <div class="progress-wrap" aria-label="学习进度">
-                <div class="progress-label"><span id="progressText">已学 0/49</span><span id="favoriteText">收藏 0</span></div>
-                <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-            </div>
-            <div class="filter-group" id="filterGroup" role="group" aria-label="按学习状态筛选">
-                <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">全部</button>
-                <button type="button" class="filter-chip" data-filter="unlearned" aria-pressed="false">未学</button>
-                <button type="button" class="filter-chip" data-filter="learned" aria-pressed="false">已学</button>
-                <button type="button" class="filter-chip" data-filter="favorites" aria-pressed="false">收藏</button>
-            </div>
+        <div class="utility-bar" aria-label="阅读工具">
             <button type="button" class="continue-btn" id="continueBtn" hidden>继续上次</button>
             <div class="font-controls" role="group" aria-label="详情字号">
                 <button type="button" id="fontDownBtn" aria-label="减小详情字号">A-</button>
@@ -1037,7 +956,7 @@
     </div>
 </section>
 
-<div class="scroll-hint">左右滑动查看过程组 · 点过程看详情 · ☆收藏 · ✓标记已学</div>
+<div class="scroll-hint">左右滑动查看过程组 · 点过程看详情</div>
 
 <main class="grid-wrapper" id="gridWrapper" aria-label="PMP 49 个过程矩阵">
     <div class="grid-container" id="gridBoard"></div>
@@ -1081,10 +1000,7 @@ const state = {
     searchTimer: null,
     scrollFrame: null,
     programmaticGroupUntil: 0,
-    learned: new Set(),
-    favorites: new Set(),
     lastIndex: null,
-    filter: 'all',
     fontScale: 1
 };
 
@@ -1093,10 +1009,7 @@ const LEARNING_STORAGE_KEY = 'pmp49-learning-v1';
 function loadLearningState() {
     try {
         const saved = JSON.parse(window.localStorage.getItem(LEARNING_STORAGE_KEY) || '{}');
-        state.learned = new Set((saved.learned || []).filter(index => fullData[index]));
-        state.favorites = new Set((saved.favorites || []).filter(index => fullData[index]));
         state.lastIndex = Number.isInteger(saved.lastIndex) && fullData[saved.lastIndex] ? saved.lastIndex : null;
-        state.filter = ['all', 'unlearned', 'learned', 'favorites'].includes(saved.filter) ? saved.filter : 'all';
         state.fontScale = [0.9, 1, 1.1, 1.2].includes(saved.fontScale) ? saved.fontScale : 1;
     } catch (_) {
         // 隐私模式或本地文件限制下仍可正常学习，只是不保存进度。
@@ -1106,10 +1019,7 @@ function loadLearningState() {
 function saveLearningState() {
     try {
         window.localStorage.setItem(LEARNING_STORAGE_KEY, JSON.stringify({
-            learned: [...state.learned],
-            favorites: [...state.favorites],
             lastIndex: state.lastIndex,
-            filter: state.filter,
             fontScale: state.fontScale
         }));
     } catch (_) { /* 忽略无法保存的情况 */ }
@@ -1125,8 +1035,7 @@ function cacheElements() {
         'groupNav', 'statsCounter', 'gridWrapper', 'gridBoard', 'detailDrawer',
         'drawerBackdrop', 'drawerTitle', 'drawerMeta', 'drawerContent',
         'drawerCloseBtn', 'backToTopBtn', 'installPrompt', 'installBtn',
-        'closeInstallBtn', 'progressText', 'favoriteText', 'progressFill',
-        'filterGroup', 'continueBtn', 'fontDownBtn', 'fontUpBtn'
+        'closeInstallBtn', 'continueBtn', 'fontDownBtn', 'fontUpBtn'
     ].forEach(id => { els[id] = document.getElementById(id); });
 }
 
@@ -1251,8 +1160,6 @@ function renderProcessDetail(processData, uid, index) {
     const related = fullData
         .map((item, itemIndex) => ({ item, itemIndex }))
         .filter(({ item, itemIndex }) => item.k === processData.k && itemIndex !== index);
-    const learned = state.learned.has(index);
-    const favorite = state.favorites.has(index);
     const panels = sections.map((section, index) =>
         createIttoPanel(section.data, uid, section.key, section.label, index === 0)
     ).join('');
@@ -1265,8 +1172,6 @@ function renderProcessDetail(processData, uid, index) {
         ${addDefinitionPurpose(processData)}
         ${processData.pitfall ? `<div class="pitfall-box"><strong>易错提醒：</strong>${escapeHtml(processData.pitfall)}</div>` : ''}
         <div class="detail-actions" aria-label="学习操作">
-            <button type="button" class="detail-action-btn" data-detail-action="learned" data-process-index="${index}" aria-pressed="${learned}">${learned ? '✓ 已学' : '标记已学'}</button>
-            <button type="button" class="detail-action-btn favorite-action" data-detail-action="favorite" data-process-index="${index}" aria-pressed="${favorite}">${favorite ? '★ 已收藏' : '☆ 收藏'}</button>
             <button type="button" class="detail-action-btn" data-detail-action="prev" data-process-index="${index}" ${index <= 0 ? 'disabled' : ''}>← 上一过程</button>
             <button type="button" class="detail-action-btn" data-detail-action="next" data-process-index="${index}" ${index >= fullData.length - 1 ? 'disabled' : ''}>下一过程 →</button>
         </div>
@@ -1325,8 +1230,6 @@ function initGrid() {
                             <span class="process-name">${escapeHtml(processData.n)}<span class="process-counts">输入 ${processData.i.content.length} · 工具 ${processData.t.content.length} · 输出 ${processData.o.content.length}</span></span>
                             <span class="plus-icon" aria-hidden="true">+</span>
                         </button>
-                        <button type="button" class="status-btn favorite-btn" data-status-action="favorite" data-process-index="${index}" aria-pressed="false" aria-label="收藏${escapeHtml(processData.n)}" title="收藏">☆</button>
-                        <button type="button" class="status-btn learned-btn" data-status-action="learned" data-process-index="${index}" aria-pressed="false" aria-label="标记${escapeHtml(processData.n)}为已学" title="标记已学">✓</button>
                     </div>
                     <div class="details-lvl1 process-detail" id="${detailId}">
                         ${renderProcessDetail(processData, `process-${index + 1}`, index)}
@@ -1336,8 +1239,7 @@ function initGrid() {
             board.appendChild(cell);
         });
     });
-    updateLearningUI();
-    applyFilter();
+    updateUtilityUI();
 }
 
 function updateToolbarHeight() {
@@ -1345,97 +1247,25 @@ function updateToolbarHeight() {
     document.documentElement.style.setProperty('--toolbar-height', `${height}px`);
 }
 
-function visibleProcessCount() {
-    return document.querySelectorAll('.process-card:not(.filtered-out)').length;
-}
-
 function updateStats() {
     if (els.searchInput.value.trim()) return;
-    const visible = visibleProcessCount();
-    els.statsCounter.textContent = visible === fullData.length
-        ? `已加载 ${fullData.length} 个过程`
-        : `显示 ${visible}/${fullData.length} 个过程`;
+    els.statsCounter.textContent = `已加载 ${fullData.length} 个过程`;
 }
 
-function updateLearningUI() {
-    const learnedCount = state.learned.size;
-    els.progressText.textContent = `已学 ${learnedCount}/${fullData.length}`;
-    els.favoriteText.textContent = `收藏 ${state.favorites.size}`;
-    els.progressFill.style.width = `${Math.round(learnedCount / fullData.length * 100)}%`;
-    document.querySelectorAll('.filter-chip').forEach(chip => {
-        const active = chip.dataset.filter === state.filter;
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
-    });
+function updateUtilityUI() {
     if (state.lastIndex !== null && fullData[state.lastIndex]) {
         els.continueBtn.hidden = false;
         els.continueBtn.textContent = `继续：${fullData[state.lastIndex].n}`;
-        els.continueBtn.title = `继续学习 ${fullData[state.lastIndex].n}`;
+        els.continueBtn.title = `继续查看 ${fullData[state.lastIndex].n}`;
     } else {
         els.continueBtn.hidden = true;
     }
     document.documentElement.style.setProperty('--detail-scale', state.fontScale);
-    document.querySelectorAll('.process-card').forEach(card => {
-        const index = Number(card.dataset.index);
-        const learned = state.learned.has(index);
-        const favorite = state.favorites.has(index);
-        card.classList.toggle('learned', learned);
-        card.classList.toggle('favorite', favorite);
-        const learnedBtn = card.querySelector('.learned-btn');
-        const favoriteBtn = card.querySelector('.favorite-btn');
-        learnedBtn?.setAttribute('aria-pressed', String(learned));
-        favoriteBtn?.setAttribute('aria-pressed', String(favorite));
-        if (favoriteBtn) favoriteBtn.textContent = favorite ? '★' : '☆';
-    });
-    document.querySelectorAll('[data-detail-action="learned"], [data-detail-action="favorite"]').forEach(button => {
-        const index = Number(button.dataset.processIndex);
-        const active = button.dataset.detailAction === 'learned' ? state.learned.has(index) : state.favorites.has(index);
-        button.setAttribute('aria-pressed', String(active));
-        button.textContent = button.dataset.detailAction === 'learned'
-            ? (active ? '✓ 已学' : '标记已学')
-            : (active ? '★ 已收藏' : '☆ 收藏');
-    });
-}
-
-function processMatchesFilter(index) {
-    if (state.filter === 'learned') return state.learned.has(index);
-    if (state.filter === 'unlearned') return !state.learned.has(index);
-    if (state.filter === 'favorites') return state.favorites.has(index);
-    return true;
-}
-
-function applyFilter() {
-    document.querySelectorAll('.process-card').forEach(card => {
-        card.classList.toggle('filtered-out', !processMatchesFilter(Number(card.dataset.index)));
-    });
-    document.querySelectorAll('.grid-cell').forEach(cell => {
-        const hasVisible = [...cell.querySelectorAll('.process-card')]
-            .some(card => !card.classList.contains('filtered-out'));
-        cell.classList.toggle('filtered-empty', !hasVisible);
-    });
-    updateStats();
-}
-
-function setFilter(filter) {
-    state.filter = filter;
-    saveLearningState();
-    updateLearningUI();
-    applyFilter();
-}
-
-function toggleLearningStatus(index, kind) {
-    const set = kind === 'learned' ? state.learned : state.favorites;
-    if (set.has(index)) set.delete(index);
-    else set.add(index);
-    saveLearningState();
-    updateLearningUI();
-    applyFilter();
 }
 
 function goToProcess(index) {
     const card = cardByIndex(index);
     if (!card) return;
-    if (card.classList.contains('filtered-out')) setFilter('all');
     scrollToCard(card);
     window.setTimeout(() => openProcess(index, card.querySelector('.process-header')), isNarrowScreen() ? 180 : 80);
 }
@@ -1501,7 +1331,7 @@ function openProcess(index, trigger) {
     if (!card) return;
     state.lastIndex = index;
     saveLearningState();
-    updateLearningUI();
+    updateUtilityUI();
     updateHash(index);
     if (isNarrowScreen()) {
         openDrawer(index, trigger || card.querySelector('.process-header'));
@@ -1524,7 +1354,7 @@ function toggleProcess(card) {
 
 function toggleAll(expand) {
     if (!expand || isNarrowScreen()) closeDrawer(false);
-    document.querySelectorAll('.process-card:not(.filtered-out)').forEach(card => setInlineOpen(card, expand));
+    document.querySelectorAll('.process-card').forEach(card => setInlineOpen(card, expand));
 }
 
 function activateIttoTab(tab) {
@@ -1556,8 +1386,7 @@ function handleDetailClick(event) {
     if (actionButton) {
         const index = Number(actionButton.dataset.processIndex);
         const action = actionButton.dataset.detailAction;
-        if (action === 'learned' || action === 'favorite') toggleLearningStatus(index, action);
-        else if (action === 'prev' && index > 0) goToProcess(index - 1);
+        if (action === 'prev' && index > 0) goToProcess(index - 1);
         else if (action === 'next' && index < fullData.length - 1) goToProcess(index + 1);
         return true;
     }
@@ -1767,7 +1596,6 @@ function clearSearch({ focus = false } = {}) {
 
 function performSearch() {
     const query = els.searchInput.value.trim();
-    if (query && state.filter !== 'all') setFilter('all');
     const normalizedQuery = query.toLowerCase();
     els.clearSearchBtn.hidden = !query;
     document.querySelectorAll('.process-card.search-match, .process-card.search-current')
@@ -1879,10 +1707,6 @@ function bindEvents() {
         const chip = event.target.closest('.group-chip');
         if (chip) scrollToGroup(Number(chip.dataset.group));
     });
-    els.filterGroup.addEventListener('click', event => {
-        const chip = event.target.closest('[data-filter]');
-        if (chip) setFilter(chip.dataset.filter);
-    });
     els.continueBtn.addEventListener('click', () => {
         if (state.lastIndex !== null) goToProcess(state.lastIndex);
     });
@@ -1891,7 +1715,7 @@ function bindEvents() {
         const position = Math.max(0, scales.indexOf(state.fontScale) - 1);
         state.fontScale = scales[position];
         saveLearningState();
-        updateLearningUI();
+        updateUtilityUI();
         updateToolbarHeight();
     });
     els.fontUpBtn.addEventListener('click', () => {
@@ -1899,17 +1723,12 @@ function bindEvents() {
         const position = Math.min(scales.length - 1, scales.indexOf(state.fontScale) + 1);
         state.fontScale = scales[position];
         saveLearningState();
-        updateLearningUI();
+        updateUtilityUI();
         updateToolbarHeight();
     });
 
     els.gridBoard.addEventListener('click', event => {
         if (handleDetailClick(event)) return;
-        const statusButton = event.target.closest('[data-status-action]');
-        if (statusButton) {
-            toggleLearningStatus(Number(statusButton.dataset.processIndex), statusButton.dataset.statusAction);
-            return;
-        }
         const header = event.target.closest('.process-header');
         if (header) toggleProcess(header.closest('.process-card'));
     });
