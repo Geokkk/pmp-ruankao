@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高项论文框架与素材</title>
+<style>
+:root{
+  --navy:#12345f; --navy2:#1b4f8a; --orange:#f2762e; --orange-soft:#fff1e8;
+  --bg:#f3f6fa; --card:#fff; --text:#1d2939; --muted:#667085; --line:#dbe4ef;
+  --blue-soft:#eaf2fb; --green:#18794e; --red:#b42318; --radius:16px;
+  --shadow:0 8px 24px rgba(18,52,95,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:var(--navy2);text-decoration:none}
+button,input,textarea{font:inherit}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 20px}
+.top-inner,.wrap{max-width:1080px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;color:#dbeafe;font-size:14px;margin-bottom:12px}
+.back:hover{color:#fff;text-decoration:underline}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin:0 0 8px;letter-spacing:.02em}
+.subtitle{margin:0;color:#dbeafe;max-width:780px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:999px;padding:4px 11px;font-size:13px}
+.wrap{padding:16px 12px 44px}
+.nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:rgba(243,246,250,.94);backdrop-filter:blur(8px);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.nav a:hover{border-color:var(--orange);color:var(--orange)}
+section{margin-top:22px;scroll-margin-top:68px}
+.section-head{display:flex;align-items:flex-start;gap:12px;margin:0 2px 12px}
+.num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800}
+h2{font-size:22px;line-height:1.3;margin:2px 0 3px;color:var(--navy)}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:1fr}
+h3{margin:0 0 8px;color:var(--navy);font-size:18px;line-height:1.35}
+h4{margin:16px 0 7px;color:var(--navy);font-size:15px}
+p{margin:7px 0}
+ul,ol{margin:7px 0;padding-left:22px}
+li{margin:5px 0}
+.small{font-size:13px;color:var(--muted)}
+.callout{border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.callout.blue{border-color:var(--navy2);background:var(--blue-soft)}
+.template{background:#f8fafc;border:1px dashed #b8c7da;border-radius:12px;padding:13px 14px;color:#344054;white-space:pre-wrap;word-break:break-word}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--navy);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin:0 5px 6px 0}
+.tag.orange{background:var(--orange-soft);color:#b44a12}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0}
+.formula span{background:var(--navy);color:#fff;border-radius:9px;padding:5px 10px;font-size:14px;font-weight:700}
+.formula i{color:var(--orange);font-style:normal;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--navy);background:#f8fafc}
+.table-wrap{overflow-x:auto}
+.theme-list{display:grid;gap:12px}
+.theme{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.theme-btn{width:100%;border:0;background:#fff;color:var(--text);display:flex;align-items:center;gap:12px;text-align:left;padding:16px;cursor:pointer}
+.theme-index{flex:0 0 38px;height:38px;border-radius:12px;background:var(--blue-soft);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.theme-btn strong{display:block;color:var(--navy);font-size:17px;line-height:1.3}
+.theme-btn small{display:block;color:var(--muted);margin-top:2px}
+.chevron{margin-left:auto;color:var(--orange);font-size:22px;transition:transform .2s}
+.theme.open .chevron{transform:rotate(180deg)}
+.theme-body{display:none;border-top:1px solid var(--line);padding:4px 16px 18px}
+.theme.open .theme-body{display:block}
+.theme-body h4:first-child{margin-top:14px}
+.pitfall{background:#fff7f5;border:1px solid #ffd8cc;border-radius:12px;padding:10px 13px}
+.pitfall li::marker{color:var(--red)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:750;cursor:pointer;background:var(--navy);color:#fff}
+.btn:hover{background:var(--navy2)}
+.btn.orange{background:var(--orange)}
+.btn.orange:hover{background:#d95f1e}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--orange);color:var(--orange)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.field label{display:block;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:5px}
+.field .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:5px}
+input,textarea{width:100%;border:1px solid #cbd6e4;border-radius:11px;padding:10px 12px;background:#fff;color:var(--text);outline:none}
+input:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,118,46,.16)}
+textarea{min-height:82px;resize:vertical}
+#generated{min-height:150px;background:#fbfdff}
+.status{min-height:24px;color:var(--green);font-size:14px;font-weight:650}
+.check-list{list-style:none;padding:0}
+.check-list li{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.check-list input{width:19px;height:19px;flex:0 0 auto;margin-top:3px;accent-color:var(--orange)}
+.progress{height:9px;background:#e5edf6;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--navy2),var(--orange));transition:width .25s}
+.footer{color:var(--muted);font-size:13px;text-align:center;padding:8px 16px 28px}
+@media(min-width:720px){
+  .wrap{padding:20px 18px 52px}
+  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.wide{grid-column:1/-1}
+  .theme-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .card{padding:22px}
+}
+@media(min-width:1020px){.theme-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chevron,.progress-bar{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="back" href="../pmp/">← 返回 PMP 49 过程学习助手</a>
+    <h1>高项论文框架与素材</h1>
+    <p class="subtitle">把一个真实项目打磨成可复用的素材库，再用稳定的结构回应子问题。理论只做骨架，重点写清“我如何判断、如何行动、结果如何”。</p>
+    <div class="badges">
+      <span class="badge">二选一</span><span class="badge">限时写作</span>
+      <span class="badge">训练基准：约 2500 字 / 2 小时</span>
+      <span class="badge">字数与时长以当年考场说明为准</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="nav" aria-label="页面导航">
+    <a href="#structure">结构骨架</a><a href="#subquestions">子问题答法</a>
+    <a href="#themes">12 个主题</a><a href="#material">项目素材卡</a>
+    <a href="#training">限时训练</a>
+  </nav>
+
+  <section id="structure">
+    <div class="section-head"><div class="num">1</div><div>
+      <h2>论文结构骨架</h2><p>先搭承重墙，再填项目细节；每一段都要能回答“这段证明了什么”。</p>
+    </div></div>
+
+    <div class="callout blue"><strong>推荐配比：</strong>背景约 12%–15%，过渡约 3%–5%，正文约 70%–75%，结尾约 8%–10%。按约 2500 字训练时，背景控制在 300–380 字，正文约 1750–1850 字。比例是训练参考，不是硬性规定。</div>
+
+    <div class="grid two">
+      <article class="card">
+        <span class="tag orange">背景段 · 约 12%–15%</span>
+        <h3>交代项目坐标，不写成长篇立项报告</h3>
+        <ul>
+          <li><strong>为什么做：</strong>业务痛点、政策或经营目标，只选最关键的一条主线。</li>
+          <li><strong>做什么：</strong>系统名称、核心模块、服务对象与建设范围。</li>
+          <li><strong>多大：</strong>合同额或规模、周期、团队人数、关键干系人。</li>
+          <li><strong>我是谁：</strong>明确写“我担任项目经理”，交代职责边界与决策权限。</li>
+          <li><strong>难在哪里：</strong>提前埋下后文要解决的 1–2 个真实难点。</li>
+        </ul>
+        <h4>占位符模板</h4>
+        <div class="template">【时间】，我担任【项目名称】项目经理。该项目由【客户/行业类型】发起，旨在解决【核心业务痛点】，建设内容包括【核心模块】，服务于【用户群体】。项目合同额/规模为【金额或规模】，计划周期为【起止时间】，团队共【人数】人，由【团队构成】组成。项目同时面临【难点一】与【难点二】，这对【本论文主题】提出了较高要求。</div>
+      </article>
+
+      <article class="card">
+        <span class="tag orange">过渡段 · 约 3%–5%</span>
+        <h3>把题目、子问题与正文路线一次说清</h3>
+        <ul>
+          <li>复述主题，但不要原样抄题；换成自己的管理判断。</li>
+          <li>点明本项目最突出的矛盾，例如范围易变、接口多、资源紧。</li>
+          <li>预告正文顺序，让阅卷人知道每个子问题将在哪里得到回应。</li>
+          <li>只写 80–120 字，避免在过渡段提前堆理论名词。</li>
+        </ul>
+        <h4>占位符模板</h4>
+        <div class="template">结合本项目【突出特点】，我认为【主题】的关键不在于【表面动作】，而在于【核心判断】。下文将从【方面一】、【方面二】和【方面三】展开，说明我在项目中采取的做法、遇到的取舍及最终效果。</div>
+      </article>
+    </div>
+
+    <article class="card">
+      <span class="tag orange">正文段 · 约 70%–75%</span>
+      <h3>每段只解决一个问题，用行动和证据说话</h3>
+      <div class="formula" aria-label="正文段公式">
+        <span>小标题回应子问题</span><i>→</i><span>理论一句</span><i>→</i>
+        <span>我的做法</span><i>→</i><span>数据 / 效果</span>
+      </div>
+      <div class="grid two">
+        <div>
+          <h4>每段要点清单</h4>
+          <ul>
+            <li><strong>小标题：</strong>直接回应子问题，如“以分级评审控制需求变更”。</li>
+            <li><strong>理论一句：</strong>只解释本段依据，不展开教科书式定义。</li>
+            <li><strong>我的做法：</strong>写触发情境、判断、动作、责任人和工具/文件。</li>
+            <li><strong>取舍：</strong>至少一处写清为什么选 A 不选 B，体现项目经理判断。</li>
+            <li><strong>数据/效果：</strong>用次数、周期、偏差率、缺陷数等量化结果收束。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>占位符模板</h4>
+          <div class="template">【小标题：动词 + 管理对象 + 目标】
+【理论概念】强调【一句核心原则】。项目实施到【阶段】时，出现了【具体情境】。我先【分析/核实动作】，再组织【参与者】按【规则或工具】处理，并将结果记录在【文件/系统】中。考虑到【约束】，我没有采用【备选方案】，而是选择【实际方案】。实施后，【指标】由【原值】变为【新值】，【业务或项目效果】。</div>
+        </div>
+      </div>
+      <div class="callout"><strong>段落自检：</strong>删掉理论句后，是否仍能看出“我做了什么”？删掉数据后，是否仍有可信结果？两个答案都应为“是”；若只剩概念罗列，这一段需要重写。</div>
+    </article>
+
+    <article class="card">
+      <span class="tag orange">结尾段 · 约 8%–10%</span>
+      <h3>成果要闭环，不足要真实，改进要可执行</h3>
+      <ul>
+        <li><strong>成果：</strong>回扣背景目标，给出上线、验收、效率或满意度等结果。</li>
+        <li><strong>不足：</strong>选一个不致命但真实的问题，如估算偏乐观、培训覆盖不足。</li>
+        <li><strong>改进：</strong>写下一次如何提前预防，落到机制、模板、指标或检查点。</li>
+        <li>不要在结尾突然引入新理论、新事件或与正文矛盾的数据。</li>
+      </ul>
+      <h4>占位符模板</h4>
+      <div class="template">项目最终于【时间】完成【上线/验收】，【核心成果指标】达到【结果】，【客户或用户反馈】。复盘来看，【真实不足】仍使项目付出了【影响】。后续项目中，我将通过【具体改进机制】提前识别和控制同类问题。这一经历使我认识到，【主题】的价值在于【一句升华，但不空喊口号】。</div>
+    </article>
+  </section>
+
+  <section id="subquestions">
+    <div class="section-head"><div class="num">2</div><div>
+      <h2>子问题答法</h2><p>题目给出的每个子问题都是评分坐标；先拆题，再决定段落，不边写边猜。</p>
+    </div></div>
+
+    <div class="grid two">
+      <article class="card">
+        <h3>四步拆题法</h3>
+        <ol>
+          <li><strong>圈动词：</strong>“论述、分析、说明、结合项目”分别决定深度与证据要求。</li>
+          <li><strong>拆对象：</strong>把子问题拆成过程、工具、难点、措施、效果等独立得分点。</li>
+          <li><strong>配素材：</strong>每个得分点至少配一个项目事件；没有事件，就补判断过程和文件。</li>
+          <li><strong>排段落：</strong>一个子问题对应一个小标题或一组段落，顺序与题目保持一致。</li>
+        </ol>
+        <div class="callout blue"><strong>提纲写法：</strong>子问题原意 → 我的小标题 → 项目事件 → 1 个数据。提纲阶段就把四项对齐，写作时只负责展开。</div>
+        <h4>理论与实践配比</h4>
+        <p>建议正文约 <strong>20%–30% 理论、70%–80% 实践</strong>。理论负责命名和解释原则，实践负责证明你真正管理过项目。每个概念后应尽快出现“我”的动作，避免连续三句以上纯概念。</p>
+      </article>
+
+      <article class="card">
+        <h3>评分要点</h3>
+        <ul>
+          <li><strong>逐个回应：</strong>子问题不合并省略；次序清楚，标题能被快速定位。</li>
+          <li><strong>第一人称：</strong>多用“我组织、我判断、我决定”，少用“项目组完成了”。</li>
+          <li><strong>角色真实：</strong>写清权限边界；重大事项可写“我提出方案并报【决策者】批准”。</li>
+          <li><strong>数据一致：</strong>周期、人数、金额、变更次数、缺陷数前后只用一套口径。</li>
+          <li><strong>过程闭环：</strong>计划—执行—监控—纠偏—结果，避免只有措施没有反馈。</li>
+          <li><strong>项目感：</strong>有约束、有冲突、有取舍、有文件和指标，不像通用范文。</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card">
+      <h3>扣分坑清单</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>常见坑</th><th>为什么伤分</th><th>改法</th></tr></thead>
+        <tbody>
+          <tr><td>漏答或合并子问题</td><td>对应得分点直接缺失</td><td>提纲逐项编号，正文标题逐项映射</td></tr>
+          <tr><td>大段背理论</td><td>看不出项目经验与管理判断</td><td>理论一句后立刻接情境、动作和结果</td></tr>
+          <tr><td>全程“我们”</td><td>项目经理角色不清</td><td>关键判断和组织动作改为第一人称</td></tr>
+          <tr><td>数据互相打架</td><td>真实性受质疑</td><td>写作前锁定素材卡，结尾只核对数字</td></tr>
+          <tr><td>只有成功、没有问题</td><td>缺少监控与纠偏证据</td><td>每篇至少写一次偏差、冲突或风险处置</td></tr>
+          <tr><td>措施没有落点</td><td>像口号，无法判断是否执行</td><td>补责任人、频次、文件、阈值或验收方式</td></tr>
+          <tr><td>背景过长、正文仓促</td><td>核心子问题展开不足</td><td>背景只保留坐标信息，难点留到正文解决</td></tr>
+          <tr><td>结尾自夸或全盘否定</td><td>复盘不真实、不专业</td><td>成果量化，不足具体，改进可执行</td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </section>
+
+  <section id="themes">
+    <div class="section-head"><div class="num">3</div><div>
+      <h2>12 个主题提纲</h2><p>点击卡片展开。每个主题都按“子问题—过程链—数据点—易踩坑”准备，考前只需把素材卡套进去。</p>
+    </div></div>
+    <div class="toolbar">
+      <button class="btn ghost" type="button" id="expandThemes">全部展开</button>
+      <button class="btn ghost" type="button" id="collapseThemes">全部收起</button>
+    </div>
+    <div class="theme-list" id="themeList"></div>
+  </section>
+
+  <section id="material">
+    <div class="section-head"><div class="num">4</div><div>
+      <h2>项目素材卡工具</h2><p>只准备一个主项目，反复打磨到数字稳定、事件可迁移。内容仅保存在当前浏览器。</p>
+    </div></div>
+
+    <article class="card">
+      <h3>填写项目素材</h3>
+      <p class="small">输入后自动保存到 localStorage。涉及真实客户或敏感金额时，可使用行业类型和区间化规模，重点是前后一致。</p>
+      <form id="materialForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field"><label for="projectName">项目名称</label><input id="projectName" data-field="projectName" placeholder="如：区域医疗协同服务平台建设项目"></div>
+          <div class="field"><label for="industry">行业 / 客户类型</label><input id="industry" data-field="industry" placeholder="如：某市级政务服务机构"></div>
+          <div class="field"><label for="scale">合同额或规模</label><input id="scale" data-field="scale" placeholder="如：合同额 860 万元，覆盖 12 个业务部门"></div>
+          <div class="field"><label for="period">周期起止</label><input id="period" data-field="period" placeholder="如：2024 年 3 月至 2025 年 1 月，共 10 个月"></div>
+          <div class="field"><label for="team">团队人数与构成</label><input id="team" data-field="team" placeholder="如：28 人，含产品、开发、测试、实施与运维"></div>
+          <div class="field"><label for="role">我的角色</label><input id="role" data-field="role" placeholder="如：项目经理，负责计划、协调、变更与验收"></div>
+          <div class="field wide"><label for="tech">技术栈 / 架构</label><input id="tech" data-field="tech" placeholder="如：微服务架构、统一身份认证、消息队列与数据交换平台"></div>
+          <div class="field wide"><label for="modules">核心模块</label><textarea id="modules" data-field="modules" placeholder="如：统一受理、流程审批、数据共享、统计分析、移动端查询"></textarea></div>
+          <div class="field wide"><label for="difficulty">最大难点</label><textarea id="difficulty" data-field="difficulty" placeholder="写 1–2 个可展开的难点：接口标准不一、需求频繁变化、数据质量差、窗口期紧等"></textarea></div>
+          <div class="field wide"><label for="results">关键成果数据</label><textarea id="results" data-field="results" placeholder="如：按期上线；办理时长由 5 天降至 2 天；上线后三个月重大故障为 0；用户满意度 92%"></textarea></div>
+        </div>
+      </form>
+      <div class="toolbar">
+        <button class="btn orange" type="button" id="generateBtn">一键生成背景段</button>
+        <button class="btn" type="button" id="copyBtn">复制背景段</button>
+        <button class="btn ghost" type="button" id="clearBtn">清空素材卡</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <label for="generated" style="display:block;font-weight:700;color:var(--navy);margin:8px 0 6px">生成的背景段</label>
+      <textarea id="generated" placeholder="填写上方字段后点击“一键生成背景段”。未填内容会保留【待填】占位，方便继续补齐。"></textarea>
+      <p class="small">生成后请人工压缩：背景段只保留与本篇主题有关的难点和成果，细节留给正文展开。</p>
+    </article>
+
+    <article class="card">
+      <h3>万能数据点清单</h3>
+      <p>考前为每个领域准备 2–3 个能互相印证的数字。数字不必夸张，但要说明口径、时点和变化。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>领域</th><th>提前准备的量化数据</th><th>写法提醒</th></tr></thead>
+        <tbody>
+          <tr><td>整合 / 变更</td><td>变更申请数、批准率、平均评估时长、紧急变更数、基线版本数</td><td>区分申请、批准、实施和关闭</td></tr>
+          <tr><td>范围</td><td>需求条目数、需求确认轮次、范围变更数、验收通过率、遗留问题数</td><td>写清需求基线形成时间</td></tr>
+          <tr><td>进度</td><td>里程碑数、关键路径偏差天数、SPI、延期任务数、赶工成本</td><td>同时写原计划与调整后结果</td></tr>
+          <tr><td>成本</td><td>预算、实际成本、CPI、成本偏差率、储备使用额、节约金额</td><td>金额与百分比口径保持一致</td></tr>
+          <tr><td>质量</td><td>缺陷总数、严重缺陷数、缺陷密度、评审覆盖率、一次验收通过率</td><td>注明统计阶段和分母</td></tr>
+          <tr><td>资源 / 团队</td><td>峰值人数、关键岗位空缺天数、加班时长、培训人次、人员流失数</td><td>写资源冲突如何被解除</td></tr>
+          <tr><td>沟通 / 干系人</td><td>干系人数量、会议频次、问题响应时长、满意度、投诉关闭率</td><td>区分信息发送与真正达成共识</td></tr>
+          <tr><td>风险</td><td>识别风险数、高等级风险数、已发生风险数、储备消耗、规避收益</td><td>写触发条件和责任人</td></tr>
+          <tr><td>采购</td><td>采购包数量、供应商数、合同额、交付准时率、索赔/整改次数</td><td>写验收标准与合同约束</td></tr>
+          <tr><td>绩效 / 价值</td><td>办理时长、处理量、错误率、可用率、用户增长、成本节约</td><td>优先使用上线前后对比</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>数据准备原则：</strong>每个数字都回答四件事——何时统计、统计范围是什么、与什么相比、由什么行动带来。答不清的数字宁可不用。</div>
+    </article>
+  </section>
+
+  <section id="training">
+    <div class="section-head"><div class="num">5</div><div>
+      <h2>限时训练流程</h2><p>按约 2500 字、2 小时训练；正式考试以当年考场说明为准。训练目标是稳定产出，不是临场灵感。</p>
+    </div></div>
+
+    <article class="card">
+      <h3>2 小时节奏表</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>时间</th><th>动作</th><th>产出与控制点</th></tr></thead>
+        <tbody>
+          <tr><td>0–5 分钟</td><td><strong>选题</strong></td><td>比较两题与素材的贴合度；优先选能写出事件、冲突和数据的题，不只选“背过理论”的题。</td></tr>
+          <tr><td>5–15 分钟</td><td><strong>列提纲</strong></td><td>拆子问题；确定小标题、每段事件、理论句和数据；锁定人数、周期、金额等基础数字。</td></tr>
+          <tr><td>15–30 分钟</td><td><strong>写背景与过渡</strong></td><td>背景不超过约 380 字；交代角色、规模、难点，并预告正文路线。</td></tr>
+          <tr><td>30–95 分钟</td><td><strong>写正文主体</strong></td><td>按子问题顺序推进；每段执行“理论一句—我的做法—数据/效果”，卡住时先写事件再补概念。</td></tr>
+          <tr><td>95–108 分钟</td><td><strong>写结尾并补漏</strong></td><td>成果、不足、改进闭环；回看提纲，补齐任何未回应的子问题。</td></tr>
+          <tr><td>108–120 分钟</td><td><strong>留检查时间</strong></td><td>只查子问题、数字一致性、第一人称、错别字和明显病句；不推倒重写。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout blue"><strong>训练进阶：</strong>前两次只练提纲和背景；之后每周至少完成一次全程限时写作，并记录每段实际耗时。复盘时先看结构与子问题覆盖，再看文采。</div>
+    </article>
+
+    <article class="card">
+      <h3>交卷前自检清单</h3>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="checkProgress"></div></div>
+      <p class="small" id="checkText">已完成 0 / 10</p>
+      <ul class="check-list" id="checkList">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>子问题全回应：</strong>每个子问题都有对应小标题或明确段落，没有漏答。</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><strong>顺序清楚：</strong>正文顺序与题目子问题基本一致，阅卷人能快速定位。</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><strong>实践为主：</strong>理论只做解释，主要篇幅是情境、判断、行动与结果。</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><strong>第一人称：</strong>关键决策和组织动作由“我”完成，角色与权限可信。</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5"><strong>数据一致：</strong>周期、人数、金额、次数、比例前后一致，口径不冲突。</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6"><strong>有冲突与取舍：</strong>至少写清一次偏差、风险、冲突或方案比较。</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7"><strong>措施可核查：</strong>重要措施有责任人、频次、文件、阈值或验收方式。</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8"><strong>背景不过长：</strong>背景只交代坐标，核心篇幅留给正文。</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9"><strong>结尾闭环：</strong>成果量化、不足真实、改进具体，没有新增矛盾信息。</label></li>
+        <li><input type="checkbox" id="c10"><label for="c10"><strong>字数与可读性：</strong>接近训练目标，段落分明，错别字和病句已快速修正。</label></li>
+      </ul>
+      <button class="btn ghost" type="button" id="resetChecks">重置自检</button>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">原创训练框架 · 项目素材仅保存在当前浏览器 · 考试形式、字数与时长以当年考场说明为准</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var themes = [
+    {
+      name:"整合管理", desc:"把分散工作收束成一个可控整体",
+      questions:["如何制定并维护项目管理计划，使各子计划相互协调？","项目执行中出现冲突或偏差时，如何进行整体监控与纠偏？","如何管理项目知识、问题日志并完成收尾移交？"],
+      outline:["立项与授权：说明章程如何明确目标、权限和成功标准。","计划整合：写各子计划如何对齐范围、进度、成本与资源约束。","指导与管理执行：写任务分发、问题升级和跨团队协调机制。","监控整体绩效：写偏差阈值、例会节奏和纠偏决策过程。","变更与知识沉淀：写变更如何评估全局影响，经验如何进入组织资产。","收尾移交：写验收、资料归档、运维交接和遗留事项关闭。"],
+      data:["重大问题平均关闭时长","跨部门协调事项数量","计划基线调整次数","验收遗留问题关闭率"],
+      pitfalls:["把整合写成各知识领域目录，没有全局取舍。","只写开会协调，不写决策权限、阈值和闭环结果。"]
+    },
+    {
+      name:"范围管理", desc:"先定义边界，再守住边界",
+      questions:["如何收集、分析并确认需求，避免遗漏和歧义？","如何通过 WBS 和范围基准控制工作边界？","范围变更或验收争议出现时，如何处理？"],
+      outline:["规划范围管理：说明需求分类、确认方式和变更规则。","收集需求：写访谈、原型、场景走查如何覆盖不同用户。","定义范围：写纳入、排除和验收标准如何逐项澄清。","创建 WBS：写分解粒度、工作包责任人和词典维护。","确认范围：写分批验收、问题整改和正式确认过程。","控制范围：写需求跟踪、变更评估和范围蔓延拦截。"],
+      data:["需求条目与确认轮次","范围变更申请及批准数","需求遗漏导致的返工次数","分批验收一次通过率"],
+      pitfalls:["把客户说的功能清单直接当范围基准。","只写“严格控制变更”，不写影响评估和批准路径。"]
+    },
+    {
+      name:"进度管理", desc:"关键路径、偏差预警与纠偏取舍",
+      questions:["如何制定可执行的进度计划并识别关键路径？","进度出现偏差时，如何分析原因并采取纠偏措施？","资源受限或里程碑受压时，如何平衡赶工与快速跟进？"],
+      outline:["规划进度管理：说明计划层级、更新周期和偏差阈值。","定义与排序活动：写依赖关系、接口等待和外部约束。","估算持续时间：写估算依据、缓冲设置和专家校准。","制定进度计划：写关键路径、里程碑和资源负荷检查。","监控进度：写实际进展采集、偏差分析和预警机制。","纠偏与再计划：比较赶工、快速跟进、范围调整的代价。"],
+      data:["关键里程碑偏差天数","SPI 及恢复周期","延期任务数量","赶工增加成本或加班时长"],
+      pitfalls:["只列甘特图，不写依赖、关键路径和资源约束。","一延期就加班，没有先判断是否影响关键路径。"]
+    },
+    {
+      name:"成本管理", desc:"预算、挣值与储备的动态控制",
+      questions:["如何估算成本并形成可控制的成本基准？","如何用挣值等方法监控成本绩效并预测完工成本？","成本超支时，如何在范围、进度、质量之间做取舍？"],
+      outline:["规划成本管理：说明估算精度、审批权限和报告周期。","估算成本：写类比、参数、自下而上等方法的组合。","制定预算：写成本汇总、应急储备和管理储备边界。","成本基准发布：写控制账户和责任人如何落实。","监控成本：写挣值指标、偏差原因和完工预测。","纠偏与储备动用：写节约措施、变更审批和储备释放条件。"],
+      data:["预算与实际成本偏差率","CPI、EAC 与预测变化","应急储备使用金额","采购或复用带来的节约额"],
+      pitfalls:["把应急储备和管理储备混为一谈。","只报花了多少钱，不结合完成工作量判断绩效。"]
+    },
+    {
+      name:"质量管理", desc:"把质量建进过程，而不是最后筛出来",
+      questions:["如何制定质量标准和质量测量指标？","如何通过过程审计、评审和持续改进预防缺陷？","如何组织测试、缺陷修复与验收，确保交付质量？"],
+      outline:["规划质量管理：写质量标准、指标口径和责任分工。","质量保证：写评审、审计和过程改进如何提前防错。","质量控制：写测试层级、缺陷分级和修复验证流程。","问题根因分析：选一个典型缺陷，写定位与防复发措施。","验收与移交：写验收环境、数据、标准和遗留缺陷处理。"],
+      data:["缺陷总数与严重缺陷数","缺陷密度或模块缺陷分布","评审覆盖率与问题关闭率","一次验收通过率、返工工时"],
+      pitfalls:["把质量管理等同于上线前集中测试。","只写缺陷数量，不写分母、阶段和改进效果。"]
+    },
+    {
+      name:"资源 / 团队管理", desc:"人、技能、冲突与产能的平衡",
+      questions:["如何估算资源需求并组建合适的项目团队？","关键人员不足或资源冲突时，如何协调与替代？","如何通过领导、激励和冲突管理提升团队绩效？"],
+      outline:["规划资源管理：写角色职责、技能矩阵和资源日历。","估算与获取资源：写内部协调、外部补充和到岗风险。","建设团队：写目标共识、培训、授权和协作规则。","管理团队：写绩效反馈、冲突处理和问题升级。","控制资源：写负荷监控、资源平滑和释放计划。"],
+      data:["峰值团队人数与关键岗位数","关键人员空缺或替补天数","培训人次与技能覆盖率","加班时长、人员流失数"],
+      pitfalls:["只写“加强沟通、调动积极性”，没有具体机制。","把所有问题都归因于人手不足，不写优先级和负荷分析。"]
+    },
+    {
+      name:"沟通管理", desc:"让正确的信息促成正确决策",
+      questions:["如何识别不同干系人的信息需求并制定沟通计划？","项目信息如何分发、反馈并形成决策闭环？","出现误解、谣言或重大问题时，如何调整沟通策略？"],
+      outline:["规划沟通管理：写受众分层、信息内容、频次和渠道。","管理沟通：写例会、报告、演示和问题日志如何联动。","反馈闭环：写信息发出后如何确认理解、决策和行动。","监督沟通：写满意度、响应时长和沟通失效信号。","危机沟通：选一次冲突或事故，写口径、升级和复盘。"],
+      data:["核心干系人数量","问题平均响应与关闭时长","会议决议按期完成率","满意度或投诉数量变化"],
+      pitfalls:["把发邮件、开周会等同于有效沟通。","所有人发同一份报告，不区分决策层与执行层需求。"]
+    },
+    {
+      name:"风险管理", desc:"在问题发生前准备选择权",
+      questions:["如何系统识别、分析并排序项目风险？","如何制定应对策略、责任人和触发条件？","风险发生或新风险出现时，如何监控并调整储备？"],
+      outline:["规划风险管理：写风险类别、概率影响标准和评审节奏。","识别风险：写访谈、检查单、假设分析等来源。","定性与定量分析：写排序方法及对进度成本的影响估算。","规划应对：写规避、转移、减轻、接受等策略选择。","实施应对：写责任人、触发条件和应急计划启动。","监督风险：写风险状态变化、储备消耗和经验沉淀。"],
+      data:["识别风险与高等级风险数","已发生风险及实际影响","应急储备使用情况","提前规避带来的工期或成本收益"],
+      pitfalls:["风险清单写得很全，但没有责任人、触发条件和应对动作。","把已经发生的问题仍写成风险，不转入问题管理。"]
+    },
+    {
+      name:"采购管理", desc:"用合同和验收约束外部交付",
+      questions:["如何决定自制或外购，并规划采购包与合同类型？","如何选择供应商并把需求转化为可验收的合同条款？","供应商交付延期或质量不达标时，如何控制采购？"],
+      outline:["规划采购管理：写自制外购分析、采购包划分和合同策略。","编制采购文件：写工作说明书、评价标准和验收要求。","实施采购：写询价、评审、谈判和供应商选择依据。","合同履行监控：写里程碑、质量检查和付款条件联动。","索赔与变更处理：写证据、程序和双方责任边界。","采购收尾：写验收、结算、资料移交和供应商评价。"],
+      data:["采购包与供应商数量","合同额及付款节点完成率","供应商交付准时率","整改、索赔或扣款次数"],
+      pitfalls:["只比价格，不写技术、交付、服务和验收标准。","合同写了交付物，却没有可测量的验收方法。"]
+    },
+    {
+      name:"干系人管理", desc:"识别影响力，管理期望与参与",
+      questions:["如何识别干系人并分析其权力、利益和参与程度？","如何制定参与策略，处理期望不一致？","干系人抵触或需求变化时，如何沟通并重新达成共识？"],
+      outline:["识别干系人：写权力利益分析、影响路径和关键人物。","规划参与：写当前与期望参与程度及差异化策略。","管理参与：写走访、演示、试点和反馈吸收机制。","处理冲突：选一次期望冲突，写协商与取舍过程。","监督参与：写满意度、参与变化和策略调整。"],
+      data:["干系人总数与关键干系人数","需求确认参与率","满意度或投诉关闭率","试点用户数量与反馈采纳数"],
+      pitfalls:["只列领导和客户，遗漏使用者、运维方和受影响部门。","把干系人管理写成请客吃饭或反复汇报，没有期望管理。"]
+    },
+    {
+      name:"变更管理", desc:"不拒绝变化，但拒绝无评估的变化",
+      questions:["如何建立变更流程、权限和评估标准？","重大变更出现时，如何分析对范围、进度、成本、质量和风险的连带影响？","如何跟踪变更实施、验证结果并更新基线与文件？"],
+      outline:["建立变更机制：写申请入口、分类分级和审批权限。","受理与初筛：写完整性检查、紧急变更通道和受理时限。","影响评估：写多维度分析、方案比较和储备影响。","决策与沟通：写批准、拒绝或延期理由及通知范围。","实施与验证：写任务分解、回归测试和验收确认。","基线更新与复盘：写文件版本、配置管理和经验沉淀。"],
+      data:["变更申请、批准与拒绝数量","平均评估和实施周期","紧急变更占比","变更导致的返工或缺陷数"],
+      pitfalls:["口头答应先做后补手续，导致基线失控。","只评估开发工作量，遗漏测试、培训、运维和合同影响。"]
+    },
+    {
+      name:"绩效域", desc:"用价值、交付与不确定性组织论述",
+      questions:["如何围绕干系人、团队和开发方法形成有效的交付系统？","如何通过规划、项目工作和交付绩效域保证价值持续产出？","面对不确定性时，如何用度量和适应性调整项目？"],
+      outline:["干系人与团队：写参与机制、团队授权和协作方式。","开发方法与生命周期：写预测型、敏捷或混合方法的选择理由。","规划绩效：写滚动计划、估算更新和约束平衡。","项目工作：写流程、资源、采购和知识管理如何支撑交付。","交付绩效：写价值验证、质量要求和分批交付结果。","度量与不确定性：写指标体系、预警阈值和适应性调整。"],
+      data:["分批交付次数与价值指标","周期时间或吞吐量变化","缺陷、返工与满意度趋势","风险/问题平均关闭时长"],
+      pitfalls:["把八个绩效域逐个背定义，没有项目主线。","只谈敏捷仪式，不写价值、反馈和适应性决策。"]
+    }
+  ];
+
+  function el(tag, className, text){
+    var node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text != null) node.textContent = text;
+    return node;
+  }
+  function addList(parent, title, items, className){
+    parent.appendChild(el("h4", "", title));
+    var list = el("ul", className || "");
+    items.forEach(function(item){ list.appendChild(el("li", "", item)); });
+    parent.appendChild(list);
+  }
+
+  var themeList = document.getElementById("themeList");
+  themes.forEach(function(theme, index){
+    var card = el("article", "theme");
+    var button = el("button", "theme-btn");
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.appendChild(el("span", "theme-index", String(index + 1)));
+    var titleWrap = el("span");
+    titleWrap.appendChild(el("strong", "", theme.name));
+    titleWrap.appendChild(el("small", "", theme.desc));
+    button.appendChild(titleWrap);
+    button.appendChild(el("span", "chevron", "⌄"));
+    var body = el("div", "theme-body");
+    addList(body, "常见子问题问法", theme.questions);
+    addList(body, "正文分段骨架", theme.outline);
+    addList(body, "可埋数据点", theme.data);
+    var pitfall = el("div", "pitfall");
+    addList(pitfall, "易踩坑", theme.pitfalls);
+    body.appendChild(pitfall);
+    button.addEventListener("click", function(){
+      var open = card.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
+    });
+    card.appendChild(button);
+    card.appendChild(body);
+    themeList.appendChild(card);
+  });
+
+  function setAllThemes(open){
+    document.querySelectorAll(".theme").forEach(function(card){
+      card.classList.toggle("open", open);
+      var button = card.querySelector(".theme-btn");
+      if(button) button.setAttribute("aria-expanded", String(open));
+    });
+  }
+  document.getElementById("expandThemes").addEventListener("click", function(){ setAllThemes(true); });
+  document.getElementById("collapseThemes").addEventListener("click", function(){ setAllThemes(false); });
+
+  var storageKey = "lunwen-material-v1";
+  var fields = Array.prototype.slice.call(document.querySelectorAll("[data-field]"));
+  var generated = document.getElementById("generated");
+  var status = document.getElementById("status");
+  var saveTimer = null;
+
+  function collect(){
+    var data = {};
+    fields.forEach(function(field){ data[field.getAttribute("data-field")] = field.value.trim(); });
+    return data;
+  }
+  function save(showMessage){
+    try{
+      localStorage.setItem(storageKey, JSON.stringify(collect()));
+      if(showMessage) status.textContent = "素材卡已保存到当前浏览器。";
+    }catch(error){
+      status.textContent = "当前浏览器未能保存素材卡，请复制重要内容另行备份。";
+    }
+  }
+  function restore(){
+    try{
+      var raw = localStorage.getItem(storageKey);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      fields.forEach(function(field){
+        var key = field.getAttribute("data-field");
+        if(typeof data[key] === "string") field.value = data[key];
+      });
+      status.textContent = "已恢复上次保存的项目素材。";
+    }catch(error){
+      status.textContent = "素材卡恢复失败，可重新填写。";
+    }
+  }
+  fields.forEach(function(field){
+    field.addEventListener("input", function(){
+      status.textContent = "正在保存…";
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(function(){ save(true); }, 350);
+    });
+  });
+
+  function valueOrPlaceholder(data, key, label){
+    return data[key] ? data[key] : "【待填：" + label + "】";
+  }
+  function cleanSentence(text){
+    return text.replace(/[。；;，,、\s]+$/g, "");
+  }
+  function generateBackground(){
+    var data = collect();
+    var projectName = valueOrPlaceholder(data, "projectName", "项目名称");
+    var industry = valueOrPlaceholder(data, "industry", "行业/客户类型");
+    var scale = valueOrPlaceholder(data, "scale", "合同额或规模");
+    var period = valueOrPlaceholder(data, "period", "周期起止");
+    var team = valueOrPlaceholder(data, "team", "团队人数与构成");
+    var role = valueOrPlaceholder(data, "role", "我的角色");
+    var tech = valueOrPlaceholder(data, "tech", "技术栈/架构");
+    var modules = cleanSentence(valueOrPlaceholder(data, "modules", "核心模块"));
+    var difficulty = cleanSentence(valueOrPlaceholder(data, "difficulty", "最大难点"));
+    var results = cleanSentence(valueOrPlaceholder(data, "results", "关键成果数据"));
+
+    generated.value =
+      "我参与并负责的“" + projectName + "”由" + industry + "发起，项目" + scale +
+      "，建设周期为" + period + "。我在项目中担任" + role +
+      "，负责统筹计划、协调资源、控制变更并推动验收交付。项目团队为" + team +
+      "。系统采用" + tech + "，核心建设内容包括" + modules +
+      "。实施过程中，项目面临的主要难点是" + difficulty +
+      "，这要求我在管理中既要守住目标和基线，也要根据现场反馈及时调整。项目最终取得的代表性成果包括" +
+      results + "。下文结合该项目的实际管理过程，论述我的做法、取舍与效果。";
+    save(false);
+    status.textContent = "背景段已生成；未填字段已保留【待填】占位。";
+    generated.focus();
+    generated.setSelectionRange(0, 0);
+  }
+  document.getElementById("generateBtn").addEventListener("click", generateBackground);
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(!generated.value.trim()) generateBackground();
+    function done(){ status.textContent = "背景段已复制，可粘贴到论文草稿中继续压缩。"; }
+    function fallback(){
+      generated.focus();
+      generated.select();
+      try{
+        if(document.execCommand("copy")) done();
+        else status.textContent = "复制失败，请长按或全选文本后手动复制。";
+      }catch(error){
+        status.textContent = "复制失败，请长按或全选文本后手动复制。";
+      }
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(generated.value).then(done).catch(fallback);
+    }else{
+      fallback();
+    }
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    if(!window.confirm("确定清空项目素材卡和生成的背景段吗？")) return;
+    fields.forEach(function(field){ field.value = ""; });
+    generated.value = "";
+    try{ localStorage.removeItem(storageKey); }catch(error){}
+    status.textContent = "素材卡已清空。";
+  });
+
+  var checks = Array.prototype.slice.call(document.querySelectorAll("#checkList input[type='checkbox']"));
+  var progress = document.getElementById("checkProgress");
+  var checkText = document.getElementById("checkText");
+  function updateChecks(){
+    var done = checks.filter(function(box){ return box.checked; }).length;
+    progress.style.width = (checks.length ? done / checks.length * 100 : 0) + "%";
+    checkText.textContent = "已完成 " + done + " / " + checks.length + (done === checks.length ? "，可以交卷。" : "");
+  }
+  checks.forEach(function(box){ box.addEventListener("change", updateChecks); });
+  document.getElementById("resetChecks").addEventListener("click", function(){
+    checks.forEach(function(box){ box.checked = false; });
+    updateChecks();
+  });
+
+  restore();
+  updateChecks();
+})();
+</script>
+</body>
+</html>
