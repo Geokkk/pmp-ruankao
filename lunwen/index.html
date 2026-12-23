@@ -285,6 +285,7 @@ textarea{min-height:82px;resize:vertical}
       <div class="toolbar">
         <button class="btn orange" type="button" id="generateBtn">一键生成背景段</button>
         <button class="btn" type="button" id="copyBtn">复制背景段</button>
+        <button class="btn" type="button" id="sampleBtn">填入疾控示例素材</button>
         <button class="btn ghost" type="button" id="clearBtn">清空素材卡</button>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
@@ -534,6 +535,13 @@ textarea{min-height:82px;resize:vertical}
       status.textContent = "素材卡恢复失败，可重新填写。";
     }
   }
+
+  document.getElementById("sampleBtn").addEventListener("click", function(){
+    var sample = {"projectName": "县级智慧疾控综合管理平台建设项目", "industry": "某县疾病预防控制中心（县级疾控机构，覆盖全县18个乡镇卫生院和3家县级医院）", "scale": "合同额486万元，含软件开发、9个系统接口对接、机房与终端设备及一年运维", "period": "2025年4月至2026年3月，共12个月", "team": "承建方14人（项目经理1、开发6、测试2、实施3、运维2），中心工作组6人（分管领导牵头，办公室、疾控科、免疫规划科、检验科、信息岗各1至2人）", "role": "中心项目负责人（办公室科员，兼中心信息化联络员），负责需求统筹、计划与里程碑跟踪、变更与验收组织、跨科室及乡镇协调", "tech": "B/S架构，Java与关系型数据库，统一身份认证与单点登录，数据交换接口与消息提醒，移动端流调表单离线填报后同步；部署于县政务云，落实等保二级要求", "modules": "传染病多渠道监测预警、免疫规划管理、实验室检验（LIMS）对接、卫生应急指挥调度、健康教育与慢病随访、移动流调、统计分析与大屏展示", "difficulty": "一是接口多、标准不一：需对接省统筹区域传染病监测平台、国家免疫规划信息系统、3家县级医院HIS和检验系统，字段口径多次调整；二是基层人员信息化水平参差，18个乡镇卫生院填报习惯不一，推广培训压力大；三是汛期与流感季不能停机切换，须新旧系统并行", "results": "2026年3月通过竣工验收并上线运行；传染病报告及时率由92.1%提升至99.2%，重点传染病个案流调平均完成时间由26小时缩短至11小时；全县培训6场、覆盖286人次；上线后3个月重大故障为0，累计处理需求变更23项、关闭风险41条"};
+    fields.forEach(function(field){ var k=field.getAttribute("data-field"); if(sample[k]) field.value=sample[k]; });
+    save(false); status.textContent="已填入疾控示例素材，可按你的真实情况微调后再生成背景段。";
+  });
+
   fields.forEach(function(field){
     field.addEventListener("input", function(){
       status.textContent = "正在保存…";
