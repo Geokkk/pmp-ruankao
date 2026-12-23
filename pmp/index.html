@@ -874,6 +874,7 @@
         .status-btn.learned-btn[aria-pressed="true"] { color: #15803d; background: #dcfce7; }
         .process-counts {
             display: block;
+            white-space: nowrap;
             margin-top: 3px;
             color: var(--muted);
             font-size: 11.5px;
@@ -971,10 +972,11 @@
             .progress-wrap { flex-basis: 104px; min-width: 92px; }
             .progress-label { font-size: 11px; }
             .filter-chip { padding: 0 9px; }
-            .learning-bar { overflow-x: auto; scrollbar-width: none; }
-            .learning-bar::-webkit-scrollbar { display: none; }
-            .progress-wrap, .filter-group, .continue-btn, .font-controls { flex: 0 0 auto; }
-            .continue-btn { max-width: 132px; }
+            .learning-bar { flex-wrap: wrap; row-gap: 6px; }
+            .progress-wrap { flex: 1 1 118px; }
+            .filter-group { flex: 0 0 auto; }
+            .continue-btn { flex: 1 1 auto; max-width: none; }
+            .font-controls { flex: 0 0 auto; }
             .status-btn { flex-basis: 31px; width: 31px; }
             .detail-actions { grid-template-columns: repeat(2, 1fr); }
         }
