@@ -1360,12 +1360,36 @@ function drawFlyline() {
     const paths = activeFlyline.targets.map(({ index }) => {
         const card = cardByIndex(index);
         if (!card) return '';
-        const to = point(card);
-        const dx = Math.max(70, Math.abs(to.x - from.x) * 0.45);
-        const dir = to.x >= from.x ? 1 : -1;
-        const bow = Math.min(90, 26 + Math.abs(to.y - from.y) * 0.12) * (to.y >= from.y ? -1 : 1);
-        const endX = to.x - dir * 14;
-        const d = `M ${from.x} ${from.y} C ${from.x + dx * dir} ${from.y + bow}, ${endX - dx * dir} ${to.y + bow}, ${endX} ${to.y}`;
+        const rect = card.getBoundingClientRect();
+        const left = rect.left - boardRect.left;
+        const top = rect.top - boardRect.top;
+        const right = left + rect.width;
+        const bottom = top + rect.height;
+        // endpoint: nearest point on the target card border, pulled back 8px
+        const end = {
+            x: Math.max(left, Math.min(right, from.x)),
+            y: Math.max(top, Math.min(bottom, from.y))
+        };
+        if (end.x > left && end.x < right && end.y > top && end.y < bottom) {
+            const dists = [
+                { d: end.x - left, x: left, y: end.y },
+                { d: right - end.x, x: right, y: end.y },
+                { d: end.y - top, x: end.x, y: top },
+                { d: bottom - end.y, x: end.x, y: bottom }
+            ].sort((a, b) => a.d - b.d);
+            end.x = dists[0].x; end.y = dists[0].y;
+        }
+        const vx = end.x - from.x;
+        const vy = end.y - from.y;
+        const len = Math.hypot(vx, vy) || 1;
+        end.x -= vx / len * 8;
+        end.y -= vy / len * 8;
+        const mx = (from.x + end.x) / 2;
+        const my = (from.y + end.y) / 2;
+        const bow = Math.min(80, 24 + len * 0.14);
+        const cx = mx - vy / len * bow;
+        const cy = my + vx / len * bow;
+        const d = `M ${from.x} ${from.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
         return `<path class="flyline-path ${activeFlyline.direction}" d="${d}" marker-end="url(#flylineArrow)"></path>`;
     }).join('');
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
