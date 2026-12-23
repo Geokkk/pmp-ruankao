@@ -1403,9 +1403,13 @@ function drawFlyline() {
         }
         const mx = (start.x + end.x) / 2;
         const my = (start.y + end.y) / 2;
-        const bow = Math.min(80, 24 + len * 0.14);
-        const cx = mx - vy / len * bow;
-        const cy = my + vx / len * bow;
+        const bow = Math.min(70, Math.max(14, len * 0.18));
+        let cx = mx - vy / len * bow;
+        let cy = my + vx / len * bow;
+        if (Math.abs(vx) < 40 && Math.abs(vy) > 40) {
+            cx = Math.max(start.x, end.x) + 52;
+            cy = my;
+        }
         const d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
         return `<path class="flyline-path ${activeFlyline.direction}" d="${d}" marker-end="url(#flylineArrow)"></path>`;
     }).join('');
