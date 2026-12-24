@@ -681,6 +681,20 @@
         .drawer-content .item-detail { font-size: 13.5px; }
         .drawer-content .item-name { font-size: 14px; }
 
+
+        .doc-entries { display: flex; gap: 10px; padding: 12px 16px 2px; max-width: 1200px; margin: 0 auto; }
+        .doc-entry { flex: 1 1 0; min-width: 0; text-align: left; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+        .doc-entry:active { transform: scale(0.98); }
+        .doc-entry-title { display: block; font-size: 15.5px; font-weight: 800; color: var(--navy); }
+        .doc-entry-sub { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+        .doc-intro { background: #eff6ff; border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin: 4px 0 14px; font-size: 13.5px; line-height: 1.65; }
+        .doc-group-title { margin: 18px 0 8px; font-size: 15px; color: var(--navy); }
+        .doc-row { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; cursor: pointer; font: inherit; }
+        .doc-row:active { background: #f1f5f9; }
+        .doc-name { font-weight: 800; color: var(--ink); font-size: 14.5px; }
+        .doc-src { float: right; margin-left: 8px; background: #dbeafe; color: #1d4ed8; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .doc-desc { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
         .back-to-top {
             position: fixed;
             right: 16px;
@@ -1078,6 +1092,16 @@
     </div>
 </section>
 
+<nav class="doc-entries" aria-label="计划与文件入口">
+    <button type="button" class="doc-entry" id="planEntryBtn">
+        <span class="doc-entry-title">📋 项目管理计划</span>
+        <span class="doc-entry-sub">子计划 10 · 基准 3 · 其他组件 6，共 19 项</span>
+    </button>
+    <button type="button" class="doc-entry" id="fileEntryBtn">
+        <span class="doc-entry-title">📁 项目文件</span>
+        <span class="doc-entry-sub">登记册、日志、估算、报告等共 37 项</span>
+    </button>
+</nav>
 <div class="scroll-hint">左右滑动查看过程组 · 点过程看详情</div>
 
 <main class="grid-wrapper" id="gridWrapper" aria-label="PMP 49 个过程矩阵">
@@ -1628,6 +1652,120 @@ function updateHash(index) {
     }
 }
 
+
+const PLAN_GROUPS = [
+    { title: '子管理计划（10）', items: [
+        ['范围管理计划', '规划范围管理', '如何定义、确认和控制项目与产品范围'],
+        ['需求管理计划', '规划范围管理', '需求如何收集、分析、记录与跟踪变更'],
+        ['进度管理计划', '规划进度管理', '进度模型、估算单位、临界值与报告格式'],
+        ['成本管理计划', '规划成本管理', '成本估算、预算与控制的规则和绩效测量方法'],
+        ['质量管理计划', '规划质量管理', '质量标准、检查安排与持续改进做法'],
+        ['资源管理计划', '规划资源管理', '团队与实物资源如何获取、管理与释放'],
+        ['沟通管理计划', '规划沟通管理', '谁在何时以何种方式接收何种信息'],
+        ['风险管理计划', '规划风险管理', '风险方法、类别、概率影响定义与储备政策'],
+        ['采购管理计划', '规划采购管理', '自制或外购、合同类型与采购流程安排'],
+        ['干系人参与计划', '规划干系人参与', '干系人参与现状、目标与互动策略']
+    ]},
+    { title: '基准（3）', items: [
+        ['范围基准', '创建 WBS', '项目范围说明书 + WBS + WBS 词典，经批准后变更走流程'],
+        ['进度基准', '制定进度计划', '经批准的进度模型版本，是进度绩效的比较依据'],
+        ['成本基准', '制定预算', '经批准的按时间段分配的预算，含应急储备、不含管理储备']
+    ]},
+    { title: '其他组件（6）', items: [
+        ['变更管理计划', '制定项目管理计划', '变更如何提出、评估、审批与记录，含 CCB 角色'],
+        ['配置管理计划', '制定项目管理计划', '配置项如何识别、记录、审计与版本控制'],
+        ['绩效测量基准', '制定项目管理计划', '范围、进度、成本三基准的整合，用于挣值比较'],
+        ['项目生命周期', '制定项目管理计划', '项目划分的阶段及各阶段的关口与交付物'],
+        ['开发方法', '制定项目管理计划', '预测型、迭代型、增量型、敏捷或混合的选择'],
+        ['管理审查', '制定项目管理计划', '管理层审查的节点、内容与决策方式']
+    ]}
+];
+const FILE_GROUPS = [
+    { title: '登记册与日志', items: [
+        ['假设日志', '制定项目章程', '记录假设条件与制约因素，规划中持续验证'],
+        ['变更日志', '实施整体变更控制', '记录全部变更请求及其处置状态'],
+        ['问题日志', '管理质量', '记录已发生的问题、责任人与解决期限'],
+        ['经验教训登记册', '管理项目知识', '记录经验教训，收尾时归入组织过程资产'],
+        ['干系人登记册', '识别干系人', '干系人身份、评估信息与分类']
+    ]},
+    { title: '范围与需求', items: [
+        ['需求文件', '收集需求', '干系人需求的详细描述与验收标准'],
+        ['需求跟踪矩阵', '收集需求', '需求与目标、交付物、测试用例的对应关系'],
+        ['项目范围说明书', '定义范围', '产品与项目范围、交付物、验收标准与除外责任']
+    ]},
+    { title: '进度', items: [
+        ['活动清单', '定义活动', '为完成工作包需执行的全部活动'],
+        ['活动属性', '定义活动', '活动的紧前紧后、资源、提前滞后量等属性'],
+        ['里程碑清单', '定义活动', '重要时点及里程碑是强制还是可选'],
+        ['项目进度网络图', '排列活动顺序', '活动逻辑关系图，关键路径分析的基础'],
+        ['持续时间估算', '估算活动持续时间', '每项活动所需工作时段数及区间'],
+        ['估算依据', '估算活动持续时间', '估算的假设、方法、区间与置信水平说明'],
+        ['项目进度计划', '制定进度计划', '含日期、里程碑与资源的进度模型输出'],
+        ['进度数据', '控制进度', '实际开始/完成日期、剩余持续时间等数据'],
+        ['进度预测', '控制进度', '基于当前绩效对未来进度的预计'],
+        ['项目日历', '制定进度计划', '可用工作日与班次安排']
+    ]},
+    { title: '成本', items: [
+        ['成本估算', '估算成本', '完成项目工作所需成本的量化评估，含应急储备'],
+        ['成本预测', '控制成本', 'EAC 等完工估算，基于当前成本绩效']
+    ]},
+    { title: '质量', items: [
+        ['质量测量指标', '规划质量管理', '产品或过程属性的测量定义与容忍偏差'],
+        ['测试与评估文件', '管理质量', '测试计划、核对单等评价质量的依据'],
+        ['质量报告', '管理质量', '质量问题、改进建议与纠正措施汇总'],
+        ['质量控制测量结果', '控制质量', '检查与测试的实测结果记录']
+    ]},
+    { title: '资源与团队', items: [
+        ['资源需求', '估算活动资源', '每项活动所需资源类型与数量'],
+        ['资源分解结构', '估算活动资源', '按类别层级分解的资源视图'],
+        ['资源日历', '获取资源', '每种资源可用的工作日与时段'],
+        ['项目团队派工单', '获取资源', '团队成员的角色、职责与汇报关系'],
+        ['物质资源分配单', '获取资源', '材料、设备等实物资源的分配记录'],
+        ['团队章程', '建设团队', '团队价值观、沟通与决策规则的约定']
+    ]},
+    { title: '风险', items: [
+        ['风险登记册', '识别风险', '已识别风险、责任人、应对与状态，逐条管理'],
+        ['风险报告', '识别风险', '整体风险敞口与主要风险的汇总视图']
+    ]},
+    { title: '采购', items: [
+        ['采购工作说明书', '规划采购管理', '拟采购产品、服务或成果的详细描述'],
+        ['供方选择标准', '规划采购管理', '评标时衡量卖方的标准与权重'],
+        ['独立成本估算', '规划采购管理', '买方自做的参考估算，用于核对投标合理性'],
+        ['选定的卖方', '实施采购', '中标卖方名单及谈判达成的协议草案要点']
+    ]},
+    { title: '沟通', items: [
+        ['项目沟通记录', '管理沟通', '绩效报告、会议纪要等沟通的留存记录']
+    ]}
+];
+
+function openDocList(kind) {
+    const isPlan = kind === 'plan';
+    const groups = isPlan ? PLAN_GROUPS : FILE_GROUPS;
+    const total = groups.reduce((sum, g) => sum + g.items.length, 0);
+    state.drawerIndex = -1;
+    state.lastFocused = document.activeElement;
+    els.drawerTitle.textContent = isPlan ? '📋 项目管理计划' : '📁 项目文件';
+    els.drawerMeta.textContent = isPlan ? `共 ${total} 项 · 点条目跳到对应过程` : `共 ${total} 项 · 点条目跳到对应过程`;
+    const intro = isPlan
+        ? '项目管理计划是事先约定的“怎么做”：经批准后作为执行与监控的依据，修改必须走整体变更控制。它由子管理计划、基准和其他组件拼成，任何一份子计划未定，整体计划只能算草案。'
+        : '项目文件是执行中产生和更新的记录：登记册、日志、估算、报告等，更新不需要正式批准（与项目管理计划的根本区别）。考试常考“某文件在哪个过程产生/更新”，点条目可跳到对应过程核对。';
+    els.drawerContent.innerHTML = `<div class="doc-intro">${intro}</div>` + groups.map(group => `
+        <h3 class="doc-group-title">${escapeHtml(group.title)}</h3>
+        ${group.items.map(([name, source, desc]) => {
+            const idx = fullData.findIndex(p => p.n === source);
+            return `<button type="button" class="doc-row" data-related-index="${idx}">
+                <span class="doc-src">${escapeHtml(source)} →</span>
+                <span class="doc-name">${escapeHtml(name)}</span>
+                <span class="doc-desc">${escapeHtml(desc)}</span>
+            </button>`;
+        }).join('')}`).join('');
+    els.detailDrawer.hidden = false;
+    els.drawerContent.scrollTop = 0;
+    requestAnimationFrame(() => { els.drawerContent.scrollTop = 0; });
+    document.body.classList.add('drawer-open');
+    requestAnimationFrame(() => els.drawerCloseBtn.focus({ preventScroll: true }));
+}
+
 function openDrawer(index, trigger) {
     const processData = fullData[index];
     if (!processData) return;
@@ -2053,6 +2191,8 @@ function bindEvents() {
         if (chip) scrollToGroup(Number(chip.dataset.group));
     });
     els.flylineCloseBtn.addEventListener('click', clearFlyline);
+    document.getElementById('planEntryBtn')?.addEventListener('click', () => openDocList('plan'));
+    document.getElementById('fileEntryBtn')?.addEventListener('click', () => openDocList('file'));
     els.continueBtn.addEventListener('click', () => {
         if (state.lastIndex !== null) goToProcess(state.lastIndex);
     });
@@ -2093,7 +2233,7 @@ function bindEvents() {
             goToProcess(state.drawerIndex - 1);
             return;
         }
-        if (event.key === 'ArrowRight' && state.drawerIndex < fullData.length - 1) {
+        if (event.key === 'ArrowRight' && state.drawerIndex >= 0 && state.drawerIndex < fullData.length - 1) {
             goToProcess(state.drawerIndex + 1);
             return;
         }
