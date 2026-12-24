@@ -1639,6 +1639,7 @@ function openDrawer(index, trigger) {
     els.detailDrawer.hidden = false;
     els.drawerContent.scrollTop = 0;
     requestAnimationFrame(() => { els.drawerContent.scrollTop = 0; });
+    window.setTimeout(() => { if (state.drawerIndex === index) els.drawerContent.scrollTop = 0; }, 60);
     document.body.classList.add('drawer-open');
     updateHash(index);
 
@@ -1650,6 +1651,7 @@ function openDrawer(index, trigger) {
 
 function closeDrawer(returnFocus = true) {
     if (els.detailDrawer.hidden) return;
+    els.drawerContent.scrollTop = 0;
     els.detailDrawer.hidden = true;
     document.body.classList.remove('drawer-open');
     state.drawerIndex = null;
