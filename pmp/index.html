@@ -668,6 +668,7 @@
         }
         .drawer-content {
             overflow-y: auto;
+            overflow-anchor: none;
             padding: 6px 16px 26px;
             font-size: 14px;
             line-height: 1.7;
@@ -1635,8 +1636,9 @@ function openDrawer(index, trigger) {
     els.drawerTitle.textContent = processData.n;
     els.drawerMeta.textContent = `${processData.k}管理 · ${groupById[processData.g]}过程组`;
     els.drawerContent.innerHTML = renderProcessDetail(processData, 'drawer', index);
-    els.drawerContent.scrollTop = 0;
     els.detailDrawer.hidden = false;
+    els.drawerContent.scrollTop = 0;
+    requestAnimationFrame(() => { els.drawerContent.scrollTop = 0; });
     document.body.classList.add('drawer-open');
     updateHash(index);
 
