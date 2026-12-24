@@ -1635,6 +1635,7 @@ function openDrawer(index, trigger) {
     els.drawerTitle.textContent = processData.n;
     els.drawerMeta.textContent = `${processData.k}管理 · ${groupById[processData.g]}过程组`;
     els.drawerContent.innerHTML = renderProcessDetail(processData, 'drawer', index);
+    els.drawerContent.scrollTop = 0;
     els.detailDrawer.hidden = false;
     document.body.classList.add('drawer-open');
     updateHash(index);
