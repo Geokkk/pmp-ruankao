@@ -2278,29 +2278,31 @@ function bindEvents() {
 
     const hBar = document.getElementById('hScrollbar');
     const hInner = document.getElementById('hScrollbarInner');
-    let hExpected = -1, gExpected = -1, hFrame = null;
+    let hExpected = -1, gExpected = -1, hFrame = null, hProgAt = 0, gProgAt = 0;
     function syncHScrollbar() {
         if (!hBar || !hInner) return;
         hInner.style.width = els.gridWrapper.scrollWidth + 'px';
         hBar.hidden = els.gridWrapper.scrollWidth <= els.gridWrapper.clientWidth + 1;
         hExpected = els.gridWrapper.scrollLeft;
-        if (Math.abs(hBar.scrollLeft - hExpected) > 1) hBar.scrollLeft = hExpected;
+        if (Math.abs(hBar.scrollLeft - hExpected) > 1) { hProgAt = Date.now(); hBar.scrollLeft = hExpected; }
     }
     if (hBar) {
         hBar.addEventListener('scroll', () => {
+            if (Date.now() - hProgAt < 250) return;
             if (Math.abs(hBar.scrollLeft - hExpected) <= 1) return;
             gExpected = hBar.scrollLeft;
+            gProgAt = Date.now();
             els.gridWrapper.scrollLeft = gExpected;
         }, { passive: true });
         syncHScrollbar();
         window.setTimeout(syncHScrollbar, 300);
     }
     els.gridWrapper.addEventListener('scroll', () => {
-        if (hBar && Math.abs(els.gridWrapper.scrollLeft - gExpected) > 1 && !hFrame) {
+        if (hBar && Date.now() - gProgAt >= 250 && Math.abs(els.gridWrapper.scrollLeft - gExpected) > 1 && !hFrame) {
             hFrame = requestAnimationFrame(() => {
                 hFrame = null;
                 hExpected = els.gridWrapper.scrollLeft;
-                if (Math.abs(hBar.scrollLeft - hExpected) > 1) hBar.scrollLeft = hExpected;
+                if (Math.abs(hBar.scrollLeft - hExpected) > 1) { hProgAt = Date.now(); hBar.scrollLeft = hExpected; }
             });
         }
         if (state.scrollFrame) return;
