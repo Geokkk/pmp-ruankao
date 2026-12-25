@@ -312,6 +312,8 @@
             overflow-y: visible;
             padding: 8px 0 26px;
             -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+            overscroll-behavior-x: contain;
             scroll-snap-type: x proximity;
             scroll-padding-left: 84px;
             scrollbar-color: #94a3b8 transparent;
@@ -1055,6 +1057,12 @@
 
         .pitfall-box ul { margin: 5px 0 2px; padding-left: 18px; }
         .pitfall-box li { margin: 4px 0; }
+
+        @media (pointer: coarse) {
+            .grid-wrapper { scroll-snap-type: none; }
+            .grid-container, .process-card { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; }
+            .h-scrollbar { height: calc(28px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+        }
     </style>
 </head>
 <body>
@@ -2270,28 +2278,30 @@ function bindEvents() {
 
     const hBar = document.getElementById('hScrollbar');
     const hInner = document.getElementById('hScrollbarInner');
-    let hSyncing = false;
+    let hExpected = -1, gExpected = -1, hFrame = null;
     function syncHScrollbar() {
         if (!hBar || !hInner) return;
         hInner.style.width = els.gridWrapper.scrollWidth + 'px';
         hBar.hidden = els.gridWrapper.scrollWidth <= els.gridWrapper.clientWidth + 1;
-        if (!hSyncing) hBar.scrollLeft = els.gridWrapper.scrollLeft;
+        hExpected = els.gridWrapper.scrollLeft;
+        if (Math.abs(hBar.scrollLeft - hExpected) > 1) hBar.scrollLeft = hExpected;
     }
     if (hBar) {
         hBar.addEventListener('scroll', () => {
-            if (hSyncing) return;
-            hSyncing = true;
-            els.gridWrapper.scrollLeft = hBar.scrollLeft;
-            requestAnimationFrame(() => { hSyncing = false; });
+            if (Math.abs(hBar.scrollLeft - hExpected) <= 1) return;
+            gExpected = hBar.scrollLeft;
+            els.gridWrapper.scrollLeft = gExpected;
         }, { passive: true });
         syncHScrollbar();
         window.setTimeout(syncHScrollbar, 300);
     }
     els.gridWrapper.addEventListener('scroll', () => {
-        if (hBar && !hSyncing) {
-            hSyncing = true;
-            hBar.scrollLeft = els.gridWrapper.scrollLeft;
-            requestAnimationFrame(() => { hSyncing = false; });
+        if (hBar && Math.abs(els.gridWrapper.scrollLeft - gExpected) > 1 && !hFrame) {
+            hFrame = requestAnimationFrame(() => {
+                hFrame = null;
+                hExpected = els.gridWrapper.scrollLeft;
+                if (Math.abs(hBar.scrollLeft - hExpected) > 1) hBar.scrollLeft = hExpected;
+            });
         }
         if (state.scrollFrame) return;
         state.scrollFrame = requestAnimationFrame(() => {
