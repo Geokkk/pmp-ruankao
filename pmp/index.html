@@ -1063,6 +1063,19 @@
             .grid-container, .process-card { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; }
             .h-scrollbar { height: calc(28px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
         }
+
+        .reader-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(38px + env(safe-area-inset-bottom)); z-index: 2100; display: flex; align-items: center; gap: 7px; width: min(96vw, 720px); padding: 9px 10px; border-radius: 16px; background: rgba(15,23,42,.96); color: #fff; box-shadow: 0 12px 32px rgba(15,23,42,.4); }
+        .reader-bar[hidden] { display: none; }
+        .reader-btn { flex: 0 0 auto; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 17px; cursor: pointer; }
+        .reader-play { background: #f97316; font-size: 16px; }
+        .reader-main { flex: 1 1 auto; min-width: 0; }
+        .reader-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .reader-progress { height: 4px; margin-top: 5px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden; }
+        .reader-progress-fill { height: 100%; width: 0; background: #fb923c; transition: width .3s; }
+        .reader-select { flex: 0 1 auto; max-width: 118px; height: 34px; border: 0; border-radius: 9px; background: rgba(255,255,255,.14); color: #fff; font-size: 12.5px; padding: 0 5px; }
+        .reader-select option { color: #0f172a; }
+        .reader-scope, .reader-rate { max-width: 64px; }
+        @media (max-width: 767px) { .reader-bar { bottom: calc(40px + env(safe-area-inset-bottom)); } .reader-select { max-width: 92px; } }
     </style>
 </head>
 <body>
@@ -1125,6 +1138,28 @@
 </main>
 
 <div class="h-scrollbar" id="hScrollbar" aria-label="矩阵左右滚动条"><div class="h-scrollbar-inner" id="hScrollbarInner"></div></div>
+
+<div class="reader-bar" id="readerBar" hidden>
+    <button type="button" class="reader-btn reader-play" id="readerPlayBtn" aria-label="朗读或暂停">▶</button>
+    <button type="button" class="reader-btn" id="readerRestartBtn" aria-label="重新开始朗读">↺</button>
+    <div class="reader-main">
+        <div class="reader-title" id="readerTitle">朗读</div>
+        <div class="reader-progress"><div class="reader-progress-fill" id="readerProgressFill"></div></div>
+    </div>
+    <select class="reader-select" id="readerVoiceSelect" aria-label="朗读音色"></select>
+    <select class="reader-select reader-scope" id="readerScopeSelect" aria-label="朗读范围">
+        <option value="essence">精华</option>
+        <option value="standard">标准</option>
+        <option value="full">全量</option>
+    </select>
+    <select class="reader-select reader-rate" id="readerRateSelect" aria-label="朗读语速">
+        <option value="0.8">0.8×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+    </select>
+    <button type="button" class="reader-btn" id="readerCloseBtn" aria-label="关闭朗读条">×</button>
+</div>
 
 <div class="drawer" id="detailDrawer" hidden>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -1808,6 +1843,7 @@ function openDrawer(index, trigger) {
 
 function closeDrawer(returnFocus = true) {
     if (els.detailDrawer.hidden) return;
+    readerStop();
     els.drawerContent.scrollTop = 0;
     els.detailDrawer.hidden = true;
     document.body.classList.remove('drawer-open');
@@ -1819,6 +1855,7 @@ function closeDrawer(returnFocus = true) {
 
 function openProcess(index, trigger) {
     clearFlyline();
+    readerSetProcess(index);
     const card = cardByIndex(index);
     if (!card) return;
     state.lastIndex = index;
@@ -2364,6 +2401,152 @@ bindEvents();
 updateToolbarHeight();
 updateMatchButtons();
 requestAnimationFrame(openFromHash);
+
+/* ===== 朗读（混合：Fish 精华音频 + 本机语音全量） ===== */
+const reader = { index: null, playing: false, mode: null, sentences: [], pos: 0, audio: null, fishLoaded: false, fishLoading: null, voices: [] };
+const rEls = {};
+function readerCache() {
+    ['readerBar','readerPlayBtn','readerRestartBtn','readerTitle','readerProgressFill','readerVoiceSelect','readerScopeSelect','readerRateSelect','readerCloseBtn']
+        .forEach(id => { rEls[id] = document.getElementById(id); });
+}
+function readerText(processData, scope) {
+    const parts = [`${processData.n}。`, processData.definition, processData.purpose];
+    if (scope === 'essence') return parts.join('');
+    const secs = [['输入', processData.i], ['工具与技术', processData.t], ['输出', processData.o]];
+    secs.forEach(([label, sec]) => {
+        parts.push(`${label}包括：${sec.content.map(it => it.n).join('、')}。`);
+        if (scope === 'full') sec.content.forEach(it => parts.push(`${it.n}。${it.d}`));
+    });
+    if (scope === 'full') {
+        parts.push('案例要点。' + (processData.casePoints || []).join(''));
+        parts.push('易错提醒。' + (processData.pitfalls || []).join(''));
+    }
+    return parts.join('');
+}
+function readerSentences(text) {
+    return (text.match(/[^。！？；]+[。！？；]?/g) || []).map(x => x.trim()).filter(Boolean);
+}
+function readerSetProgress(frac) { if (rEls.readerProgressFill) rEls.readerProgressFill.style.width = `${Math.round(frac * 100)}%`; }
+function readerSetPlayIcon() { if (rEls.readerPlayBtn) rEls.readerPlayBtn.textContent = reader.playing ? '⏸' : '▶'; }
+function readerLoadVoices() {
+    const sel = rEls.readerVoiceSelect; if (!sel) return;
+    const current = sel.value;
+    const zh = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^zh/i.test(v.lang));
+    reader.voices = zh;
+    sel.innerHTML = '<option value="fish">女主播·Fish</option>' + zh.map((v, i) => `<option value="tts-${i}">${v.name.replace(/Microsoft|Google/g, '').trim() || v.lang}</option>`).join('');
+    if ([...sel.options].some(o => o.value === current)) sel.value = current;
+}
+function readerSetProcess(index) {
+    readerStop();
+    reader.index = index;
+    if (!rEls.readerBar) return;
+    rEls.readerBar.hidden = false;
+    rEls.readerTitle.textContent = `朗读：${fullData[index].n}`;
+    readerSetProgress(0); readerSetPlayIcon();
+}
+function readerStop() {
+    reader.playing = false; reader.mode = null; reader.pos = 0;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (reader.audio) { reader.audio.pause(); reader.audio.removeAttribute('src'); }
+    readerSetPlayIcon();
+}
+function readerLoadFish() {
+    if (reader.fishLoaded) return Promise.resolve();
+    if (reader.fishLoading) return reader.fishLoading;
+    reader.fishLoading = Promise.all([1,2,3,4,5,6].map(n => new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'audio-fish-' + n + '.js';
+        sc.onload = resolve;
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+    }))).then(() => { reader.fishLoaded = true; });
+    return reader.fishLoading;
+}
+async function readerPlayFish() {
+    rEls.readerTitle.textContent = `加载语音包… ${fullData[reader.index].n}`;
+    try { await readerLoadFish(); } catch (_) { rEls.readerTitle.textContent = '语音包加载失败，请检查网络后重试'; return; }
+    const src = window.FISH_AUDIO && window.FISH_AUDIO[reader.index];
+    if (!src) { rEls.readerTitle.textContent = '该过程暂无 Fish 音频'; return; }
+    if (!reader.audio) {
+        reader.audio = new Audio();
+        reader.audio.addEventListener('timeupdate', () => {
+            if (reader.audio.duration) readerSetProgress(reader.audio.currentTime / reader.audio.duration);
+        });
+        reader.audio.addEventListener('ended', () => { reader.playing = false; readerSetPlayIcon(); readerSetProgress(1); });
+    }
+    if (reader.mode !== 'fish' || !reader.audio.src) reader.audio.src = src;
+    reader.mode = 'fish';
+    reader.audio.playbackRate = Number(rEls.readerRateSelect.value) || 1;
+    rEls.readerTitle.textContent = `朗读：${fullData[reader.index].n}（女主播）`;
+    await reader.audio.play();
+    reader.playing = true; readerSetPlayIcon();
+}
+function readerSpeakFrom(pos) {
+    reader.pos = pos;
+    if (pos >= reader.sentences.length) { reader.playing = false; readerSetPlayIcon(); readerSetProgress(1); return; }
+    const utt = new SpeechSynthesisUtterance(reader.sentences[pos]);
+    utt.lang = 'zh-CN';
+    utt.rate = Number(rEls.readerRateSelect.value) || 1;
+    const vIdx = Number((rEls.readerVoiceSelect.value || '').replace('tts-', ''));
+    if (reader.voices[vIdx]) utt.voice = reader.voices[vIdx];
+    utt.onend = () => { if (reader.playing && reader.mode === 'tts') readerSpeakFrom(pos + 1); };
+    utt.onerror = () => { if (reader.playing && reader.mode === 'tts') readerSpeakFrom(pos + 1); };
+    readerSetProgress(reader.sentences.length ? pos / reader.sentences.length : 0);
+    speechSynthesis.speak(utt);
+}
+function readerPlayTts() {
+    if (!window.speechSynthesis) { rEls.readerTitle.textContent = '此浏览器不支持本机语音'; return; }
+    const scope = rEls.readerScopeSelect.value;
+    if (reader.mode !== 'tts' || !reader.sentences.length) {
+        reader.sentences = readerSentences(readerText(fullData[reader.index], scope));
+        reader.pos = 0;
+    }
+    reader.mode = 'tts'; reader.playing = true; readerSetPlayIcon();
+    rEls.readerTitle.textContent = `朗读：${fullData[reader.index].n}`;
+    readerSpeakFrom(reader.pos);
+}
+async function readerToggle() {
+    if (reader.index === null) return;
+    if (reader.playing) {
+        reader.playing = false;
+        if (reader.mode === 'fish' && reader.audio) reader.audio.pause();
+        if (reader.mode === 'tts' && window.speechSynthesis) speechSynthesis.cancel();
+        readerSetPlayIcon();
+        return;
+    }
+    const voice = rEls.readerVoiceSelect.value;
+    if (voice === 'fish') {
+        if (rEls.readerScopeSelect.value !== 'essence') {
+            rEls.readerScopeSelect.value = 'essence';
+            rEls.readerTitle.textContent = '女主播只读精华，已切回精华范围';
+        }
+        if (reader.mode === 'tts') { reader.mode = null; }
+        await readerPlayFish();
+    } else {
+        if (reader.mode === 'fish' && reader.audio) reader.audio.pause();
+        readerPlayTts();
+    }
+}
+function readerRestart() {
+    const wasFish = rEls.readerVoiceSelect.value === 'fish';
+    readerStop();
+    reader.sentences = []; reader.pos = 0; readerSetProgress(0);
+    if (reader.audio) reader.audio.currentTime = 0;
+    if (reader.index !== null) readerToggle();
+}
+function initReader() {
+    readerCache();
+    if (!rEls.readerBar) return;
+    readerLoadVoices();
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = readerLoadVoices;
+    rEls.readerPlayBtn.addEventListener('click', readerToggle);
+    rEls.readerRestartBtn.addEventListener('click', readerRestart);
+    rEls.readerCloseBtn.addEventListener('click', () => { readerStop(); rEls.readerBar.hidden = true; });
+    rEls.readerVoiceSelect.addEventListener('change', () => { const was = reader.playing; readerStop(); reader.sentences = []; if (was) readerToggle(); });
+    rEls.readerScopeSelect.addEventListener('change', () => { const was = reader.playing; readerStop(); reader.sentences = []; readerSetProgress(0); if (was) readerToggle(); });
+    rEls.readerRateSelect.addEventListener('change', () => { if (reader.audio) reader.audio.playbackRate = Number(rEls.readerRateSelect.value) || 1; });
+}
+initReader();
 </script>
 
 </body>
