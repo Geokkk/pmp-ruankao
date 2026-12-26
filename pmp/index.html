@@ -2529,6 +2529,7 @@ async function readerToggle() {
     const voice = rEls.readerVoiceSelect.value;
     if (voice === 'fish') {
         if (rEls.readerScopeSelect.value !== 'essence') {
+            if (reader.voices.length) { rEls.readerVoiceSelect.value = 'tts-0'; readerPlayTts(); return; }
             rEls.readerScopeSelect.value = 'essence';
             rEls.readerTitle.textContent = '女主播只读精华，已切回精华范围';
         }
@@ -2555,7 +2556,18 @@ function initReader() {
     rEls.readerRestartBtn.addEventListener('click', readerRestart);
     rEls.readerCloseBtn.addEventListener('click', () => { readerStop(); rEls.readerBar.hidden = true; });
     rEls.readerVoiceSelect.addEventListener('change', () => { const was = reader.playing; readerStop(); reader.sentences = []; if (was) readerToggle(); });
-    rEls.readerScopeSelect.addEventListener('change', () => { const was = reader.playing; readerStop(); reader.sentences = []; readerSetProgress(0); if (was) readerToggle(); });
+    rEls.readerScopeSelect.addEventListener('change', () => {
+        const was = reader.playing; readerStop(); reader.sentences = []; readerSetProgress(0);
+        if (rEls.readerScopeSelect.value !== 'essence' && rEls.readerVoiceSelect.value === 'fish') {
+            if (reader.voices.length) {
+                rEls.readerVoiceSelect.value = 'tts-0';
+                rEls.readerTitle.textContent = `标准/全量用本机音色朗读：${fullData[reader.index].n}`;
+            } else {
+                rEls.readerTitle.textContent = '本机无中文音色，标准/全量暂不可用';
+            }
+        }
+        if (was) readerToggle();
+    });
     rEls.readerRateSelect.addEventListener('change', () => { if (reader.audio) reader.audio.playbackRate = Number(rEls.readerRateSelect.value) || 1; });
 }
 initReader();
