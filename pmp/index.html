@@ -1077,9 +1077,9 @@
         .reader-scope, .reader-rate { max-width: 64px; }
         @media (max-width: 767px) {
             .reader-bar { bottom: calc(40px + env(safe-area-inset-bottom)); flex-wrap: wrap; row-gap: 7px; }
-            .reader-main { flex: 1 1 calc(100% - 130px); order: 1; }
+            .reader-main { flex: 1 1 110px; order: 1; }
             .reader-play { order: 0; } #readerRestartBtn { order: 0; } #readerCloseBtn { order: 2; }
-            .reader-select { order: 3; flex: 1 1 30%; max-width: none; }
+            .reader-select { order: 3; flex: 1 1 0; max-width: none; min-width: 0; }
         }
     </style>
 </head>
