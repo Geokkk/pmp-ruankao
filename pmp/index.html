@@ -834,6 +834,20 @@
         .close-detail-btn { width: 100%; min-height: 44px; border: 1.5px solid #cbd5e1; border-radius: 14px; background: #f8fafc; color: #334155; font-size: 15px; font-weight: 800; cursor: pointer; }
         .close-detail-btn:active { background: #e2e8f0; }
         .related-row { margin-top: 14px; }
+
+        /* 飞线 */
+        .flyline-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; overflow: visible; }
+        .flyline-path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 7 6; opacity: .9; animation: flyline-dash 1.1s linear infinite; }
+        .flyline-path.out { stroke: #f97316; }
+        .flyline-path.in { stroke: #2563eb; }
+        @keyframes flyline-dash { to { stroke-dashoffset: -13; } }
+        @media (prefers-reduced-motion: reduce) { .flyline-path { animation: none; } }
+        .process-card.flow-center { outline: 3px solid #f97316; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(249,115,22,.18); position: relative; z-index: 7; }
+        .process-card.flow-target { outline: 3px solid #2563eb; outline-offset: 1px; position: relative; z-index: 7; }
+        .process-card.flow-dim { opacity: .38; }
+        .flyline-legend { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1200; display: flex; align-items: center; gap: 10px; width: min(92vw, 520px); padding: 9px 10px 9px 14px; border-radius: 18px; background: rgba(15,23,42,.94); color: #fff; box-shadow: 0 10px 28px rgba(15,23,42,.35); font-size: 13px; font-weight: 700; }
+        .flyline-legend[hidden] { display: none; }
+        .flyline-legend button { flex: 0 0 auto; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 16px; cursor: pointer; }
     </style>
 </head>
 <body>
