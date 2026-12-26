@@ -1075,7 +1075,12 @@
         .reader-select { flex: 0 1 auto; max-width: 118px; height: 34px; border: 0; border-radius: 9px; background: rgba(255,255,255,.14); color: #fff; font-size: 12.5px; padding: 0 5px; }
         .reader-select option { color: #0f172a; }
         .reader-scope, .reader-rate { max-width: 64px; }
-        @media (max-width: 767px) { .reader-bar { bottom: calc(40px + env(safe-area-inset-bottom)); } .reader-select { max-width: 92px; } }
+        @media (max-width: 767px) {
+            .reader-bar { bottom: calc(40px + env(safe-area-inset-bottom)); flex-wrap: wrap; row-gap: 7px; }
+            .reader-main { flex: 1 1 calc(100% - 130px); order: 1; }
+            .reader-play { order: 0; } #readerRestartBtn { order: 0; } #readerCloseBtn { order: 2; }
+            .reader-select { order: 3; flex: 1 1 30%; max-width: none; }
+        }
     </style>
 </head>
 <body>
@@ -2451,21 +2456,26 @@ function readerStop() {
     if (reader.audio) { reader.audio.pause(); reader.audio.removeAttribute('src'); }
     readerSetPlayIcon();
 }
-function readerLoadFish() {
-    if (reader.fishLoaded) return Promise.resolve();
-    if (reader.fishLoading) return reader.fishLoading;
-    reader.fishLoading = Promise.all([1,2,3,4,5,6].map(n => new Promise((resolve, reject) => {
-        const sc = document.createElement('script');
-        sc.src = 'audio-fish-' + n + '.js';
-        sc.onload = resolve;
-        sc.onerror = reject;
-        document.head.appendChild(sc);
-    }))).then(() => { reader.fishLoaded = true; });
-    return reader.fishLoading;
+const FISH_SHARDS = [[0,8],[9,17],[18,26],[27,35],[36,42],[43,48]];
+function readerLoadFish(index) {
+    if (window.FISH_AUDIO && window.FISH_AUDIO[index]) return Promise.resolve();
+    const shard = FISH_SHARDS.findIndex(([a,b]) => index >= a && index <= b) + 1;
+    reader.fishLoading = reader.fishLoading || {};
+    if (!reader.fishLoading[shard]) {
+        reader.fishLoading[shard] = new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = 'audio-fish-' + shard + '.js';
+            sc.onload = resolve;
+            sc.onerror = () => { delete reader.fishLoading[shard]; reject(new Error('shard')); };
+            document.head.appendChild(sc);
+        });
+    }
+    return reader.fishLoading[shard];
 }
 async function readerPlayFish() {
     rEls.readerTitle.textContent = `加载语音包… ${fullData[reader.index].n}`;
-    try { await readerLoadFish(); } catch (_) { rEls.readerTitle.textContent = '语音包加载失败，请检查网络后重试'; return; }
+    rEls.readerPlayBtn.textContent = '⏳'; rEls.readerPlayBtn.disabled = true;
+    try { await readerLoadFish(reader.index); } catch (_) { rEls.readerPlayBtn.disabled = false; readerSetPlayIcon(); rEls.readerTitle.textContent = '语音包加载失败，请检查网络后重试'; return; }
     const src = window.FISH_AUDIO && window.FISH_AUDIO[reader.index];
     if (!src) { rEls.readerTitle.textContent = '该过程暂无 Fish 音频'; return; }
     if (!reader.audio) {
@@ -2479,6 +2489,7 @@ async function readerPlayFish() {
     reader.mode = 'fish';
     reader.audio.playbackRate = Number(rEls.readerRateSelect.value) || 1;
     rEls.readerTitle.textContent = `朗读：${fullData[reader.index].n}（女主播）`;
+    rEls.readerPlayBtn.disabled = false;
     await reader.audio.play();
     reader.playing = true; readerSetPlayIcon();
 }
