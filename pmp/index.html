@@ -1877,6 +1877,7 @@ function toggleProcess(card) {
     const header = card.querySelector('.process-header');
     if (isInlineOpen(card)) {
         setInlineOpen(card, false);
+        if (reader.index === index) readerStop();
         return;
     }
     openProcess(index, header);
