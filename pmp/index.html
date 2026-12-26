@@ -820,6 +820,20 @@
             .toolbar-actions { flex-wrap: wrap; justify-content: flex-end; }
             .group-chip { min-width: 0; }
         }
+
+        /* 详情内按钮全局美化 */
+        .detail-actions { display: flex; gap: 10px; margin: 14px 0 12px; }
+        .detail-action-btn { flex: 1 1 0; min-height: 44px; border: 1.5px solid #cbd5e1; border-radius: 14px; background: #fff; color: var(--navy); font-size: 15px; font-weight: 800; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+        .detail-action-btn:active { transform: scale(.98); background: #eff6ff; border-color: var(--accent); }
+        .detail-action-btn:disabled { opacity: .38; cursor: not-allowed; }
+        .flow-row, .related-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: #475569; }
+        .flyline-btn { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: #f97316; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+        .flyline-btn:active { transform: scale(.97); }
+        .flow-btn, .related-btn { min-height: 34px; padding: 0 13px; border: 1.5px solid #bfdbfe; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+        .flow-btn:active, .related-btn:active { transform: scale(.97); background: #dbeafe; }
+        .close-detail-btn { width: 100%; min-height: 44px; border: 1.5px solid #cbd5e1; border-radius: 14px; background: #f8fafc; color: #334155; font-size: 15px; font-weight: 800; cursor: pointer; }
+        .close-detail-btn:active { background: #e2e8f0; }
+        .related-row { margin-top: 14px; }
     </style>
 </head>
 <body>
