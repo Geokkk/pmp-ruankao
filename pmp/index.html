@@ -873,6 +873,11 @@
         @keyframes legendIn { from { transform: translate(-50%,16px); opacity: 0; } to { transform: translate(-50%,0); opacity: 1; } }
         .stats-counter { font-variant-numeric: tabular-nums; }
         @media (prefers-reduced-motion: reduce) { .drawer-panel,.drawer-backdrop,.flyline-legend { animation: none; } button,.process-card { transition: none; } }
+
+        .reader-select { min-width: 0; font-size: 13px; padding: 0 4px; text-overflow: ellipsis; }
+        #readerVoiceSelect { flex: 0 1 96px; }
+        .reader-scope { flex: 0 1 82px; }
+        .reader-rate { flex: 0 0 64px; }
     </style>
 </head>
 <body>
@@ -2232,7 +2237,7 @@ function readerLoadVoices() {
     const current = sel.value;
     const zh = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^zh/i.test(v.lang));
     reader.voices = zh;
-    sel.innerHTML = '<option value="fish">女主播·Fish</option>' + zh.map((v, i) => `<option value="tts-${i}">${v.name.replace(/Microsoft|Google/g, '').trim() || v.lang}</option>`).join('');
+    sel.innerHTML = '<option value="fish">女主播</option>' + zh.map((v, i) => `<option value="tts-${i}">${v.name.replace(/Microsoft|Google/g, '').trim() || v.lang}</option>`).join('');
     if ([...sel.options].some(o => o.value === current)) sel.value = current;
 }
 function readerSetProcess(index) {
