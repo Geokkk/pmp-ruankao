@@ -69,7 +69,7 @@ th{color:var(--navy);background:#f8fafc}
 .pitfall{background:#fff7f5;border:1px solid #ffd8cc;border-radius:12px;padding:10px 13px}
 .pitfall li::marker{color:var(--red)}
 .toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:750;cursor:pointer;background:var(--navy);color:#fff}
+.btn{transition:transform .18s cubic-bezier(.34,1.45,.64,1),background .15s;border:0;border-radius:11px;padding:10px 15px;font-weight:750;cursor:pointer;background:var(--navy);color:#fff}
 .btn:hover{background:var(--navy2)}
 .btn.orange{background:var(--orange)}
 .btn.orange:hover{background:#d95f1e}
@@ -586,7 +586,7 @@ textarea{min-height:82px;resize:vertical}
 
   document.getElementById("copyBtn").addEventListener("click", function(){
     if(!generated.value.trim()) generateBackground();
-    function done(){ status.textContent = "背景段已复制，可粘贴到论文草稿中继续压缩。"; }
+    function done(){ status.textContent = "背景段已复制，可粘贴到论文草稿中继续压缩。"; var b=document.getElementById("copyBtn"); var old=b.textContent; b.textContent="已复制 ✓"; b.style.transform="scale(1.04)"; setTimeout(function(){ b.textContent=old; b.style.transform=""; },1600); }
     function fallback(){
       generated.focus();
       generated.select();
